@@ -6115,10 +6115,10 @@
       },
       "group/deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 54411648,
-        "inputTokens": 517683,
-        "outputTokens": 81576,
-        "totalTokens": 55010907
+        "cacheReadTokens": 54779392,
+        "inputTokens": 523637,
+        "outputTokens": 82091,
+        "totalTokens": 55385120
       },
       "group/gpt-6-astra": {
         "cacheCreationTokens": 2199485,
@@ -6129,6 +6129,34 @@
       }
     },
     "totalCost": 0.05843272,
-    "totalTokens": 92041497
+    "totalTokens": 92415710
+  },
+  "2026-11-29": {
+    "costSource": "unpriced",
+    "models": {
+      "gpt-5.6-luna": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 1474048,
+        "inputTokens": 127984,
+        "outputTokens": 4275,
+        "totalTokens": 1606307
+      },
+      "group/deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 13358336,
+        "inputTokens": 426008,
+        "outputTokens": 94051,
+        "totalTokens": 13878395
+      },
+      "group/gpt-6.1-sol": {
+        "cacheCreationTokens": 192658,
+        "cacheReadTokens": 0,
+        "inputTokens": 3,
+        "outputTokens": 566,
+        "totalTokens": 193227
+      }
+    },
+    "totalCost": 0.060207760000000006,
+    "totalTokens": 15677929
   }
 }
