@@ -17,7 +17,6 @@ from typing import Callable
 import usage_ccusage
 import usage_git
 import usage_schema
-import usage_sources
 import usage_store
 
 
@@ -42,20 +41,8 @@ def collect_usage(since: date) -> tuple[dict[str, list[dict]], set[str]]:
         "ccusage", lambda: usage_ccusage.fetch_daily_since(since), failures,
         empty=([], []),
     )
-    multica_roots = _read(
-        "codex-multica", usage_sources.multica_codex_session_roots, failures,
-    )
-    if "codex-multica" not in failures:
-        summary = _read("codex-multica discovery", lambda: usage_sources.codex_source_summary(multica_roots),
-                        failures, empty="status=failed")
-        print(f"codex-multica discovery: {summary}")
     observations = {
         "claude": claude, "codex": codex,
-        "codex-multica": _read(
-            "codex-multica",
-            lambda: usage_ccusage.fetch_multica_codex_daily(since, multica_roots),
-            failures,
-        ) if "codex-multica" not in failures else [],
         "traex": _read(
             "traex", lambda: usage_ccusage.fetch_codex_home_daily(
                 since, usage_ccusage.TRAEX_CODEX_HOME, lowercase_models=True,

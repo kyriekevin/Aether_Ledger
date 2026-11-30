@@ -15,7 +15,6 @@ import sync_usage
 import usage_ccusage
 import usage_git
 import usage_schema
-import usage_sources
 
 
 def row(tokens):
@@ -33,10 +32,8 @@ class PipelineTests(unittest.TestCase):
         self.stack.enter_context(redirect_stderr(io.StringIO()))
         self.unified = self.stack.enter_context(patch.object(
             usage_ccusage, "fetch_daily_since", return_value=(row(11), row(22))))
-        self.multica = self.stack.enter_context(patch.object(
-            usage_ccusage, "fetch_multica_codex_daily", return_value=row(44)))
-        self.stack.enter_context(patch.object(usage_sources, "multica_codex_session_roots", return_value=[]))
-        self.stack.enter_context(patch.object(usage_ccusage, "fetch_codex_home_daily", return_value=row(55)))
+        self.traex = self.stack.enter_context(patch.object(
+            usage_ccusage, "fetch_codex_home_daily", return_value=row(55)))
         self.stack.enter_context(patch.object(usage_git, "_current_branch", return_value="usage/2026-09-07"))
         self.stack.enter_context(patch.object(usage_git, "prepare_daily_branch", return_value=True))
         self.stack.enter_context(patch.object(usage_git, "git_catch_up", return_value=True))
@@ -49,7 +46,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_each_reader_reaches_its_own_store(self):
         self.assertEqual(sync_usage._sync("data/work", no_push=True), 0)
-        for name, tokens in {"claude": 11, "codex": 22, "codex-multica": 44, "traex": 55}.items():
+        for name, tokens in {"claude": 11, "codex": 22, "traex": 55}.items():
             self.assertEqual(self.stored(name)["2026-09-07"]["totalTokens"], tokens)
         self.push.assert_not_called()
 
@@ -63,6 +60,16 @@ class PipelineTests(unittest.TestCase):
             {p.name for p in machine_dir.iterdir()},
             set(usage_schema.AGENT_STORES.values()),
         )
+
+    def test_historical_multica_store_is_not_touched(self):
+        machine_dir = self.root / "data/work"
+        machine_dir.mkdir(parents=True)
+        history = machine_dir / "codex-multica.json"
+        history.write_text('{"2026-09-07": {"totalTokens": 7}}\n')
+        before = history.read_text()
+
+        self.assertEqual(sync_usage._sync("data/work", no_push=True), 0)
+        self.assertEqual(history.read_text(), before)
 
     def test_old_schedule_flags_still_publish_only_token_stores(self):
         with patch.object(sys, "argv", ["sync_usage.py", "--include-statistics", "--include-multica-tasks"]), \
@@ -78,10 +85,10 @@ class PipelineTests(unittest.TestCase):
 
     def test_failed_source_keeps_history_and_other_sources_publish(self):
         sync_usage._sync("data/work", no_push=True)
-        self.multica.side_effect = OSError("private path must not enter diagnostics")
+        self.traex.side_effect = OSError("private path must not enter diagnostics")
         self.unified.return_value = (row(12), row(23))
         self.assertEqual(sync_usage._sync("data/work", no_push=False), 1)
-        self.assertEqual(self.stored("codex-multica")["2026-09-07"]["totalTokens"], 44)
+        self.assertEqual(self.stored("traex")["2026-09-07"]["totalTokens"], 55)
         self.assertEqual(self.stored("codex")["2026-09-07"]["totalTokens"], 23)
         self.push.assert_called_once_with("data/work")
 
@@ -89,7 +96,7 @@ class PipelineTests(unittest.TestCase):
     def test_failed_read_refuses_reconciliation_before_writing(self):
         sync_usage._sync("data/work", no_push=True)
         before = self.stored("codex")
-        self.multica.side_effect = OSError()
+        self.traex.side_effect = OSError()
         self.unified.return_value = (row(1), row(2))
         self.assertEqual(sync_usage._sync("data/work", no_push=True,
                                          reconcile_since=date(2026, 9, 7)), 1)
@@ -98,8 +105,8 @@ class PipelineTests(unittest.TestCase):
 
     def test_failure_diagnostics_do_not_expose_paths_or_commands(self):
         output = io.StringIO()
-        self.multica.side_effect = ValueError("secret-session-name")
+        self.traex.side_effect = ValueError("secret-session-name")
         with redirect_stderr(output):
             sync_usage.collect_usage(date(2026, 9, 7))
-        self.assertIn("codex-multica: status=failed", output.getvalue())
+        self.assertIn("traex: status=failed", output.getvalue())
         self.assertNotIn("secret-session-name", output.getvalue())
