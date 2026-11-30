@@ -4,18 +4,18 @@
 
 ## 采集范围
 
-账本从本地会话日志采集每天的 token 和 API 等价成本，不查询 Multica 任务、issue、agent 或评论，也不采集 effort 和 quota。定价和校正仍需要模型名称及输入、输出、缓存 token 明细。
+账本从本地会话日志采集每天的 token 和 API 等价成本，已不再采集 Multica，也不查询其任务、issue、agent 或评论。定价和校正仍需要模型名称及输入、输出、缓存 token 明细。
 
 | 数据文件 | 来源 |
 | --- | --- |
-| `claude.json` | ccusage 读取 Claude 日志，包括写入同一日志目录的 Multica、Trae 启动的 Claude 会话 |
+| `claude.json` | ccusage 读取 Claude 日志，包括写入同一日志目录的 Trae 启动的 Claude 会话 |
 | `codex.json` | ccusage 读取普通 Codex 日志 |
-| `codex-multica.json` | 发现 Multica 共享及任务私有的 Codex 日志目录后，交给 ccusage 读取 |
+| `codex-multica.json` | 仅保留历史：不再采集，只用于过去的 Multica Codex 用量 |
 | `traex.json` | ccusage 的 Codex 解析器读取 TRAE CLI 目录，并统一模型名称 |
 
-每个来源保留独立累计文件，避免混用累计上限。Multica Codex 日志发现会先对复制的 rollout 去重，再交给 ccusage，删除这些发现逻辑会漏算用量。DSH 和 OpenCode 已不再采集，对应数据文件已移除。
+每个来源保留独立累计文件，避免混用累计上限。Multica 已停止采集，历史 `codex-multica.json` 不再更新，但仍计入看板。DSH 和 OpenCode 已不再采集，对应数据文件已移除。
 
-私有来源配置位于 `~/.config/token-activity/multica.json`，模板见 [`config/multica.example.json`](../config/multica.example.json)。`taskWorkspacesRoot` 指向任务私有 Codex 日志的上级目录。为兼容已有配置，仍接受 `profile` 和 `workspaceId`，但不会调用任务 API。残留的 `dshProfile` 会被忽略。
+现在不读取任何 Multica 配置。残留的 `~/.config/token-activity/multica.json` 和 launchd 里的 `MULTICA_*` 变量不再使用；`make health` 会提示，删掉该文件并执行 `make install` 即可清掉。`data/multica.json` 保留为历史任务元数据，不计入 token 总额。
 
 ## 安装
 

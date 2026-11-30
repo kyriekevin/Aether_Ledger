@@ -50,7 +50,7 @@ QUOTA_KEYS = frozenset({"windows", "limitReached"})
 # assert the two definitions agree.
 MULTICA_TASK_STORE = "data/multica.json"
 MULTICA_DAY_KEYS = frozenset({"tasks"})
-# The agents the Multica collector can actually emit. Deliberately NOT derived
+# The agents the retired Multica collector could emit. Deliberately NOT derived
 # from AGENT_FILES: that list is the token stores, and its `*-multica` names are
 # store names rather than agents. Validating against it would accept values the collector
 # cannot produce, which is the shape a corrupted or hand-edited file would take.

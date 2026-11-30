@@ -11,10 +11,9 @@ import tempfile
 from contextlib import contextmanager
 from datetime import date, datetime
 from pathlib import Path
-from typing import Iterable, Iterator
+from typing import Iterator
 
 import usage_schema
-import usage_sources
 from pricing import (
     active_rate, ccusage_config_file, ccusage_standard_only, load_pricing,
     official_cost_from_ccusage, standard_cost, token_breakdown,
@@ -144,27 +143,6 @@ def _lowercased_codex_home(source: Path) -> Iterator[Path]:
         yield mirror_root
 
 
-def fetch_multica_codex_daily(
-    since: date, sessions: Path | Iterable[Path] | None = None
-) -> list[dict]:
-    """Multica-orchestrated Codex usage from shared and private rollout trees.
-
-    The rollouts are byte-identical to the ones under ~/.codex/sessions — same CLI,
-    same account, same models — so they are read with the same Codex reader, into
-    a store of their own. See multica_codex_session_roots and _sync for why the
-    combined Multica source keeps a separate high-water mark.
-    """
-    roots = usage_sources.multica_codex_session_roots() if sessions is None else (
-        [sessions] if isinstance(sessions, Path) else list(sessions)
-    )
-    if not usage_sources._codex_session_files(roots):
-        return []
-    with usage_sources._codex_home_over(roots) as home:
-        return fetch_codex_home_daily(
-            since, home, trust_row_cost=True, label="multica codex"
-        )
-
-
 def fetch_codex_home_daily(
     since: date,
     codex_home: Path,
@@ -176,10 +154,9 @@ def fetch_codex_home_daily(
     """`ccusage codex daily` against an alternate CODEX_HOME → per-day entries.
 
     Used for traex, whose sessions live under ~/.trae/cli in the very format the
-    Codex reader expects, and for Multica's relocated Codex rollouts. The
-    invocation is read-only and touches nothing under the real ~/.codex; we only
-    override CODEX_HOME for this one child process. `label` names the caller in
-    the unpriced-model notice below.
+    Codex reader expects. The invocation is read-only and touches nothing under
+    the real ~/.codex; we only override CODEX_HOME for this one child process.
+    `label` names the caller in the unpriced-model notice below.
 
     `lowercase_models` runs ccusage against a normalised mirror of the sessions
     (see _lowercased_codex_home) so TRAE CLI's capitalised model names match

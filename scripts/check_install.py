@@ -12,13 +12,9 @@ import shutil
 import sys
 from pathlib import Path
 
-from install_launchd import LABEL, load_multica_environment
-from usage_sources import multica_codex_session_roots, codex_source_summary
+from install_launchd import LABEL
 
 REQUIRED_BINARIES = ("uv", "ccusage")
-MULTICA_ENVIRONMENT = frozenset({
-    "MULTICA_PROFILE", "MULTICA_WORKSPACE_ID", "MULTICA_TASK_WORKSPACES_ROOT",
-})
 
 
 def installation_issues(home: Path = Path.home()) -> list[str]:
@@ -35,16 +31,6 @@ def installation_issues(home: Path = Path.home()) -> list[str]:
     if role not in {"work", "personal", "devbox"}:
         issues.append("node_name is missing or invalid")
 
-    try:
-        expected_environment = load_multica_environment(home)
-    except ValueError:
-        expected_environment = {}
-        issues.append("multica.json is invalid")
-
-    workspace_root = expected_environment.get("MULTICA_TASK_WORKSPACES_ROOT")
-    if workspace_root is not None and not Path(workspace_root).is_dir():
-        issues.append("configured Multica workspace root is missing")
-
     plist_path = home / "Library" / "LaunchAgents" / f"{LABEL}.plist"
     try:
         with plist_path.open("rb") as stream:
@@ -54,9 +40,8 @@ def installation_issues(home: Path = Path.home()) -> list[str]:
         return issues
 
     environment = plist.get("EnvironmentVariables", {})
-    for variable in MULTICA_ENVIRONMENT:
-        if environment.get(variable) != expected_environment.get(variable):
-            issues.append(f"launchd environment differs from multica.json: {variable}")
+    if any(key.startswith("MULTICA_") for key in environment):
+        issues.append("retired Multica environment is installed; run make install")
     arguments = plist.get("ProgramArguments", [])
     if any(flag in arguments for flag in ("--include-statistics", "--include-multica-tasks")):
         issues.append("retired collection flags are installed; run make install")
@@ -72,16 +57,7 @@ def main() -> int:
         for issue in issues:
             print(f"FAIL: {issue}", file=sys.stderr)
         return 1
-    environment = load_multica_environment(Path.home())
-    root = environment.get("MULTICA_TASK_WORKSPACES_ROOT")
-    if root:
-        try:
-            roots = multica_codex_session_roots(workspaces_root=Path(root))
-            print("Multica Codex discovery: " + codex_source_summary(roots))
-        except (OSError, ValueError) as error:
-            print(f"FAIL: Multica source discovery failed: {type(error).__name__}", file=sys.stderr)
-            return 1
-    print("Installation checks passed; source coverage above does not verify a completed sync")
+    print("Installation checks passed; they do not verify a completed sync")
     return 0
 
 

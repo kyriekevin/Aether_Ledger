@@ -4,27 +4,26 @@
 
 ## Collection scope
 
-The ledger collects daily tokens and API-equivalent cost from local session logs. It does not
-query Multica tasks, issues, agents or comments, and does not collect effort or quota telemetry.
-Model names and input/output/cache components remain necessary for pricing and reconciliation.
+The ledger collects daily tokens and API-equivalent cost from local session logs. It no longer
+collects Multica and does not query its tasks, issues, agents or comments. Model names and
+input/output/cache components remain necessary for pricing and reconciliation.
 
 | Store | Source |
 | --- | --- |
-| `claude.json` | ccusage Claude logs, including Multica/Trae-launched Claude sessions in the same log tree |
+| `claude.json` | ccusage Claude logs, including Trae-launched Claude sessions in the same log tree |
 | `codex.json` | ccusage ordinary Codex logs |
-| `codex-multica.json` | ccusage over discovered shared and task-private Multica Codex session trees |
+| `codex-multica.json` | Historical only: no longer collected, retained for past Multica Codex usage |
 | `traex.json` | ccusage Codex parser over the TRAE CLI home, with normalized model names |
 
 Each source retains a separate cumulative store to avoid mixing its high-water mark with another
-source. Multica Codex discovery deduplicates copied rollouts before ccusage reads them. Removing
-this discovery would omit token usage. DSH and OpenCode are no longer collected, and their stores
+source. Multica collection is retired: the historical `codex-multica.json` stores are not updated
+and still contribute to the dashboard. DSH and OpenCode are no longer collected, and their stores
 have been removed.
 
-Private source settings live in `~/.config/token-activity/multica.json`; use
-[`config/multica.example.json`](../config/multica.example.json) as a template.
-`taskWorkspacesRoot` locates task-private Codex logs. Existing `profile` and `workspaceId` keys are
-accepted for configuration compatibility; no task API is called. A leftover `dshProfile` key is
-ignored.
+No Multica configuration is read. A leftover `~/.config/token-activity/multica.json` and
+`MULTICA_*` launchd variables are no longer used; `make health` flags them until you delete the
+file and run `make install`. `data/multica.json` remains as historical task metadata and does not
+contribute to token totals.
 
 ## Setup
 

@@ -20,7 +20,6 @@ import squash_usage_branch  # noqa: E402
 import usage_ccusage
 import usage_git
 import usage_schema
-import usage_sources
 import usage_store
 import sync_usage  # noqa: E402
 import update_pricing  # noqa: E402
@@ -35,20 +34,24 @@ class SharedStoreCoverageTests(unittest.TestCase):
         squash_usage_branch would treat its conflicts as human work. So they are
         asserted together against the writer rather than one at a time.
 
-        The expected set is read out of `sync_usage.AGENT_STORES` rather than
-        written out here. A literal would make this test agree with itself: the
-        writer could add a sixth store and every assertion below would still pass
-        against the stale five.
+        Consumers must cover `ALL_STORES`, which is the writable set plus
+        historical stores such as `codex-multica`. The writer is separately
+        checked to leave historical stores out, so retiring a source does not
+        keep collecting it.
         """
         written = set(usage_schema.AGENT_STORES.values())
+        consumed = set(usage_schema.ALL_STORES.values())
+        self.assertNotIn("codex-multica", usage_schema.AGENT_STORES)
+        self.assertIn("codex-multica", usage_schema.HISTORICAL_STORES)
+        self.assertLessEqual(set(usage_schema.AGENT_STORES), set(usage_schema.ALL_STORES))
         self.assertEqual(
-            set(usage_schema.AGENT_STORES), set(render_dashboard.AGENT_ORDER),
-            "every written store needs a dashboard source to aggregate",
+            set(usage_schema.ALL_STORES), set(render_dashboard.AGENT_ORDER),
+            "every written or historical store needs a dashboard source to aggregate",
         )
-        self.assertEqual(set(audit_public.AGENT_FILES), written)
-        self.assertEqual(set(render_dashboard.AGENT_FILES), written)
-        self.assertEqual(set(update_pricing.AGENT_FILES), written)
-        for name in written:
+        self.assertEqual(set(audit_public.AGENT_FILES), consumed)
+        self.assertEqual(set(render_dashboard.AGENT_FILES), consumed)
+        self.assertEqual(set(update_pricing.AGENT_FILES), consumed)
+        for name in consumed:
             self.assertRegex(
                 f"data/work/{name}", squash_usage_branch.GENERATED_STORE
             )
@@ -1009,69 +1012,8 @@ class ReconcileStubTests(unittest.TestCase):
         self.assertEqual(self.read()["2026-07-25"]["totalTokens"], 722_000_000)
 
 
-class MulticaCodexTests(unittest.TestCase):
-    """Multica's Codex rollouts are the same agent read from other trees.
-
-    Issue runs can use ~/.codex/multica-sessions while direct chats can remain in
-    a task-private CODEX_HOME. They are read together into one Multica store.
-    """
-
-    def setUp(self) -> None:
-        self._tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self._tmp.cleanup)
-        self.sessions = Path(self._tmp.name) / "multica-sessions"
-
-    def test_the_temporary_home_points_ccusage_at_the_relocated_tree(self) -> None:
-        self.sessions.mkdir(parents=True)
-        (self.sessions / "rollout.jsonl").write_text("{}\n", encoding="utf-8")
-        with usage_sources._codex_home_over(self.sessions) as home:
-            linked = home / "sessions"
-            self.assertTrue(linked.is_dir())
-            self.assertTrue((linked / "rollout.jsonl").exists())
-            self.assertEqual((linked / "rollout.jsonl").read_text(), "{}\n")
-        # The real tree remains untouched after the temporary copy is removed.
-        self.assertTrue((self.sessions / "rollout.jsonl").exists())
-
-    def test_a_missing_tree_is_skipped_without_running_ccusage(self) -> None:
-        with patch.object(sync_usage.subprocess, "run") as run:
-            self.assertEqual(
-                usage_ccusage.fetch_multica_codex_daily(date(2026, 1, 1), self.sessions),
-                [],
-            )
-        run.assert_not_called()
-
-    def test_discovers_direct_chat_sessions_beside_issue_tasks(self) -> None:
-        shared = Path(self._tmp.name) / "shared"
-        workspace = Path(self._tmp.name) / "workspaces"
-        direct = workspace / "profile" / "task-chat" / "codex-home" / "sessions"
-        issue = workspace / "task-issue" / "codex-home" / "sessions"
-        for root in (shared, direct, issue):
-            root.mkdir(parents=True)
-
-        self.assertEqual(
-            usage_sources.multica_codex_session_roots(shared, workspace),
-            sorted([shared, issue, direct]),
-        )
-
-    def test_duplicate_rollout_uses_the_larger_live_copy_once(self) -> None:
-        shared = Path(self._tmp.name) / "shared"
-        private = Path(self._tmp.name) / "private"
-        private_relative = Path("2026/09/05/rollout-same.jsonl")
-        shared_relative = Path("profile/agent/issue") / private_relative
-        for root, relative, text in (
-            (shared, shared_relative, "{}\n"),
-            (private, private_relative, "{}\n{}\n"),
-        ):
-            path = root / relative
-            path.parent.mkdir(parents=True)
-            path.write_text(text, encoding="utf-8")
-
-        selected = usage_sources._codex_session_files([shared, private])
-        self.assertEqual(selected, [(private_relative, private / private_relative)])
-        with usage_sources._codex_home_over([shared, private]) as home:
-            files = list((home / "sessions").rglob("*.jsonl"))
-            self.assertEqual(len(files), 1)
-            self.assertEqual(files[0].read_text(), "{}\n{}\n")
+class CodexHomeFetchTests(unittest.TestCase):
+    """Alternate CODEX_HOME rows keep ccusage's request-aware prices."""
 
     def fetch(self, daily: list[dict], **kwargs) -> list[dict]:
         payload = json.dumps({"daily": daily})
@@ -1163,7 +1105,7 @@ class SeparateStorePerTreeTests(unittest.TestCase):
         self.addCleanup(self._tmp.cleanup)
         self.root = Path(self._tmp.name)
         self.codex = self.root / "codex.json"
-        self.multica = self.root / "codex-multica.json"
+        self.traex = self.root / "traex.json"
 
     @staticmethod
     def day(tokens: int, model: str = "gpt-5.5") -> list[dict]:
@@ -1178,33 +1120,33 @@ class SeparateStorePerTreeTests(unittest.TestCase):
 
     def test_a_pruned_tree_keeps_its_share_while_the_other_grows(self) -> None:
         usage_store.merge_with_cumulative(self.day(100), self.codex)
-        usage_store.merge_with_cumulative(self.day(100), self.multica)
+        usage_store.merge_with_cumulative(self.day(100), self.traex)
 
-        # Multica's rollouts age out of ~/.codex/multica-sessions while the
-        # standard tree keeps growing past what the two used to total.
+        # The TRAE CLI tree can age out while the standard tree keeps growing
+        # past what the two used to total.
         usage_store.merge_with_cumulative(self.day(250), self.codex)
-        usage_store.merge_with_cumulative([], self.multica)
+        usage_store.merge_with_cumulative([], self.traex)
 
         self.assertEqual(self.stored(self.codex), 250)
         self.assertEqual(
-            self.stored(self.multica), 100,
+            self.stored(self.traex), 100,
             "the pruned tree's high-water mark was overwritten",
         )
         self.assertEqual(
-            self.stored(self.codex) + self.stored(self.multica), 350,
+            self.stored(self.codex) + self.stored(self.traex), 350,
             "summing before the store would have settled on 250",
         )
 
     def test_the_same_model_in_both_trees_stays_separable(self) -> None:
         """Both trees run gpt-5.5, so a shared store could not tell them apart."""
         usage_store.merge_with_cumulative(self.day(100), self.codex)
-        usage_store.merge_with_cumulative(self.day(80), self.multica)
-        for path, expected in ((self.codex, 100), (self.multica, 80)):
+        usage_store.merge_with_cumulative(self.day(80), self.traex)
+        for path, expected in ((self.codex, 100), (self.traex, 80)):
             models = json.loads(path.read_text())["2026-08-31"]["models"]
             self.assertEqual(models["gpt-5.5"]["totalTokens"], expected)
 
 
-    def test_a_failed_multica_read_cannot_reconcile_the_codex_day_away(
+    def test_a_failed_secondary_read_cannot_reconcile_the_codex_day_away(
         self,
     ) -> None:
         """--reconcile-since lifts the high-water rule, so an empty read is armed.
@@ -1212,13 +1154,13 @@ class SeparateStorePerTreeTests(unittest.TestCase):
         The fetch failure arrives as [], which reconciles nothing because there is
         no entry for that day to make authoritative. Before the split, the same
         failure reached the Codex store as a standard-tree-only total and the
-        Multica half was rewritten out of history.
+        secondary half was rewritten out of history.
         """
-        usage_store.merge_with_cumulative(self.day(100), self.multica)
+        usage_store.merge_with_cumulative(self.day(100), self.traex)
         usage_store.merge_with_cumulative(
-            [], self.multica, reconcile_since=date(2026, 8, 1)
+            [], self.traex, reconcile_since=date(2026, 8, 1)
         )
-        self.assertEqual(self.stored(self.multica), 100)
+        self.assertEqual(self.stored(self.traex), 100)
 
 
 if __name__ == "__main__":

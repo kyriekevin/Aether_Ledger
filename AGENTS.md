@@ -3,7 +3,7 @@
 - This repository is designed to be public. Never commit usernames, hostnames, absolute user
   paths, repository names, session identifiers, prompts, or raw session exports.
 - Treat `data/{work,personal,devbox}/{claude,codex,codex-multica,traex}.json` as generated cumulative stores.
-  Do not hand-edit them.
+  Do not hand-edit them. `codex-multica.json` is historical only; do not collect into it or delete it.
 - Retained statistics and task metadata under `data/` are generated snapshots. Do not hand-edit
   them or commit their private journals. They do not contribute to token totals.
 - Treat `assets/token-activity.svg` as generated. Change `scripts/render_dashboard.py`, then

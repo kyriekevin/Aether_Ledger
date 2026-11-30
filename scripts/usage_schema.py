@@ -13,9 +13,13 @@ EPOCH = date(2024, 1, 1)
 AGENT_STORES = {
     "claude": "claude.json",
     "codex": "codex.json",
-    "codex-multica": "codex-multica.json",
     "traex": "traex.json",
 }
+
+# Multica collection is retired. Historical codex-multica.json stores stay
+# tracked and still feed the dashboard, but no writer updates them.
+HISTORICAL_STORES = {"codex-multica": "codex-multica.json"}
+ALL_STORES = {**AGENT_STORES, **HISTORICAL_STORES}
 
 # Stores of sources that are no longer collected. A writer deletes its own copy,
 # so one an older writer recreated on a day branch is removed on the next run.
