@@ -3,8 +3,8 @@
   "currency": "USD",
   "unit": "perMillionTokens",
   "ccusage": {
-    "minimumVersion": "20.0.35",
-    "verifiedRevision": "7a063a09103184391dede2d6285b32a75903d328",
+    "minimumVersion": "20.0.50",
+    "verifiedRevision": "b71a1aae581b5961655b2cacf4aaf8c402981554",
     "longContextModels": [
       "gpt-6-astra",
       "gpt-6-luna",

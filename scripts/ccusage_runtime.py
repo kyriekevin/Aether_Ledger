@@ -17,8 +17,8 @@ import subprocess
 import sys
 import tempfile
 
-REVISION = "7a063a09103184391dede2d6285b32a75903d328"
-VERSION = "20.0.35+" + REVISION[:7]
+REVISION = "b71a1aae581b5961655b2cacf4aaf8c402981554"
+VERSION = "20.0.50"
 SOURCE = "https://github.com/ccusage/ccusage.git"
 BINARY = Path.home() / ".cache" / "aether-ledger" / "ccusage" / REVISION / "ccusage"
 PRICING_PATH = Path(__file__).resolve().parents[1] / "config" / "official-pricing.json"
