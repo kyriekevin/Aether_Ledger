@@ -23,9 +23,8 @@ have been removed.
 
 Antigravity keeps usage in per-conversation SQLite files and prunes them, so its store is written
 the same way as the others. The adapter reports no speed or long-context tier, so Antigravity days
-are priced at the standard official rate. Model ids the pinned ccusage revision cannot resolve
-(`model_placeholder_m*`) are mapped in `scripts/usage_antigravity.py`; remove an entry once the pin
-is newer than ccusage 20.1.2, which resolves them itself.
+are priced at the standard official rate. The pinned ccusage revision resolves Antigravity's
+internal model ids; a name it leaves as `model_placeholder_m*` stays visible and unpriced.
 
 No Multica configuration is read. A leftover `~/.config/token-activity/multica.json` and
 `MULTICA_*` launchd variables are no longer used; `make health` flags them until you delete the
@@ -55,16 +54,17 @@ access; the `work` and `personal` writers also need authenticated `gh` for rollo
 
 | Item | Current value |
 | --- | --- |
-| Version | `20.0.35+7a063a0` (v20.0.35 plus 16 commits, 2026-10-18) |
-| Upstream revision | `7a063a09103184391dede2d6285b32a75903d328` |
+| Version | `20.0.50` (v20.0.50, 2026-11-11) |
+| Upstream revision | `b71a1aae581b5961655b2cacf4aaf8c402981554` |
 | Installed binary | `~/.cache/aether-ledger/ccusage/<revision>/ccusage` |
 | Long-context models verified | `ccusage.longContextModels` in `config/official-pricing.json` |
 
 The revision is pinned in `scripts/ccusage_runtime.py` (`REVISION`) and recorded as
 `ccusage.verifiedRevision` in the pricing table; a test keeps the two equal. The installer builds it
-with `cargo` in a local cache. It is the last upstream revision whose models.dev snapshot lives in
-the source tree, so long-context boundaries are fixed by the revision rather than fetched at build
-time.
+with `cargo` in a local cache. The revision's models.dev snapshot is generated into the source tree
+(`ccusage-pricing-snapshots`), so long-context boundaries are fixed by the revision rather than
+fetched at build time. v20.0.51 and later require Rust 1.100, which is why this revision is pinned;
+this revision already resolves Antigravity's internal model ids, so no placeholder map is needed.
 
 ccusage takes each model's long-context boundary from that embedded snapshot; pricing overrides
 cannot set it, and a model the snapshot lacks falls back to 200K. `--check` and `--install`

@@ -61,12 +61,12 @@ class AntigravityFetchTests(unittest.TestCase):
             self.assertEqual(usage_antigravity.fetch_daily_since(date(2026, 1, 1)), [])
         run.assert_not_called()
 
-    def test_placeholder_models_are_mapped_and_priced_at_the_official_rate(self) -> None:
+    def test_gemini_4_usage_is_priced_at_the_official_rate(self) -> None:
         out = self.fetch([{
             "date": "2026-11-30",
             "totalTokens": 3_000_000,
             "modelBreakdowns": [{
-                "modelName": "model_placeholder_m525",
+                "modelName": "gemini-4-hydrogen",
                 "inputTokens": 1_000_000,
                 "outputTokens": 100_000,
                 "cacheReadTokens": 1_900_000,
@@ -77,6 +77,17 @@ class AntigravityFetchTests(unittest.TestCase):
         self.assertEqual(out[0]["costSource"], "official")
         # 1M input at $1.50, 100K output at $7.50, 1.9M cache read at $0.075.
         self.assertAlmostEqual(out[0]["totalCost"], 1.5 + 0.75 + 0.1425)
+
+    def test_effort_suffixes_normalise_to_the_priced_base_model(self) -> None:
+        out = self.fetch([{
+            "date": "2026-11-30",
+            "modelBreakdowns": [{
+                "modelName": "gemini-4-hydrogen-high",
+                "inputTokens": 1_000_000,
+            }],
+        }])
+        self.assertEqual(list(out[0]["models"]), ["gemini-4-hydrogen"])
+        self.assertEqual(out[0]["costSource"], "official")
 
     def test_an_unmapped_placeholder_stays_visible_and_unpriced(self) -> None:
         out = self.fetch([{

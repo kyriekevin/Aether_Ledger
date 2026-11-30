@@ -19,14 +19,6 @@ CCUSAGE_ANTIGRAVITY_CMD = [
     "--timezone", "Asia/Shanghai",
 ]
 
-# ccusage's adapter reads the conversation SQLite files, which identify a model
-# by an internal placeholder until upstream adds it to its table. The pinned
-# revision (20.0.35) predates Gemini 4, so these ids are mapped here; ccusage
-# 20.1.2 resolves the same ids itself. Delete an entry once the pin moves past it.
-PLACEHOLDER_MODELS = {
-    "model_placeholder_m525": "gemini-4-hydrogen",
-}
-
 TOKEN_FIELDS = ("inputTokens", "outputTokens", "cacheCreationTokens", "cacheReadTokens")
 
 # The same roots ccusage scans by default. They are resolved here only to drop
@@ -65,8 +57,7 @@ def unique_roots(roots=DEFAULT_ROOTS) -> list[Path]:
 
 
 def _model_name(raw: object) -> str:
-    name = str(raw or "unknown")
-    return PLACEHOLDER_MODELS.get(name) or usage_schema._normalise_model(name)
+    return usage_schema._normalise_model(str(raw or "unknown"))
 
 
 def fetch_daily_since(since: date) -> list[dict]:
@@ -74,9 +65,8 @@ def fetch_daily_since(since: date) -> list[dict]:
 
     ccusage reads both the Cortex step metadata and the generator metadata, so it
     sees subagent and summary calls that the per-conversation transcript omits.
-    Its own cost is ignored: the pinned revision cannot price Gemini 4, and the
-    adapter reports no speed or long-context tier, so the standard official rate
-    is the applicable one.
+    Its own cost is ignored: the adapter reports no speed or long-context tier,
+    so the standard official rate is the applicable one.
     """
     config_day = datetime.now(usage_schema.SHANGHAI).date()
     pricing = load_pricing()

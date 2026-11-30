@@ -16,7 +16,7 @@
 
 每个来源保留独立累计文件，避免混用累计上限。Multica 已停止采集，历史 `codex-multica.json` 不再更新，但仍计入看板。DSH 和 OpenCode 已不再采集，对应数据文件已移除。
 
-Antigravity 的用量存在按会话拆分的 SQLite 文件里，而且会被清理，所以同样写入独立累计文件。适配器不提供 speed 和长上下文档位，Antigravity 按官方标准价计费。pinned ccusage 版本还解析不了的模型 ID（`model_placeholder_m*`）在 `scripts/usage_antigravity.py` 里映射；ccusage 20.1.2 起能自行解析，升级后删掉对应条目即可。
+Antigravity 的用量存在按会话拆分的 SQLite 文件里，而且会被清理，所以同样写入独立累计文件。适配器不提供 speed 和长上下文档位，Antigravity 按官方标准价计费。固定的 ccusage 版本能解析 Antigravity 的内部模型 ID；仍显示为 `model_placeholder_m*` 的模型会保留原名并按未定价处理。
 
 现在不读取任何 Multica 配置。残留的 `~/.config/token-activity/multica.json` 和 launchd 里的 `MULTICA_*` 变量不再使用；`make health` 会提示，删掉该文件并执行 `make install` 即可清掉。`data/multica.json` 保留为历史任务元数据，不计入 token 总额。
 
@@ -42,12 +42,12 @@ make health
 
 | 项目 | 当前值 |
 | --- | --- |
-| 版本 | `20.0.35+7a063a0`（v20.0.35 之后 16 个提交，2026-10-18） |
-| 上游提交 | `7a063a09103184391dede2d6285b32a75903d328` |
+| 版本 | `20.0.50`（v20.0.50，2026-11-11） |
+| 上游提交 | `b71a1aae581b5961655b2cacf4aaf8c402981554` |
 | 安装位置 | `~/.cache/aether-ledger/ccusage/<revision>/ccusage` |
 | 已校验长上下文模型 | `config/official-pricing.json` 中的 `ccusage.longContextModels` |
 
-固定版本写在 `scripts/ccusage_runtime.py` 的 `REVISION`，并记录为定价表的 `ccusage.verifiedRevision`，测试保证两者一致。安装器在本地缓存中用 `cargo` 构建该版本。它是上游最后一个把 models.dev 快照放在源码树里的版本，长上下文边界由版本本身决定，不会在构建时下载。
+固定版本写在 `scripts/ccusage_runtime.py` 的 `REVISION`，并记录为定价表的 `ccusage.verifiedRevision`，测试保证两者一致。安装器在本地缓存中用 `cargo` 构建该版本。该版本的 models.dev 快照已生成进源码树（`ccusage-pricing-snapshots`），长上下文边界由版本本身决定，不会在构建时下载。v20.0.51 起要求 Rust 1.100，所以固定在这里；这个版本已经能自行解析 Antigravity 的模型 ID，不再需要占位符映射。
 
 ccusage 从内嵌快照读取每个模型的长上下文边界，价格覆盖文件无法设置该边界；快照中没有的模型会退回 200K。因此 `--check` 和 `--install` 会对 `longContextModels` 中的每个模型，分别在 272K 请求边界以下、恰好等于及以上做合成定价检查，覆盖缓存输入和 Fast 模式。系统自带的 ccusage 只有通过同样检查才会被使用。检查失败会停止所有依赖 ccusage 的采集，但保留已有数据。终端里的普通 `ccusage` 命令不受影响。
 
