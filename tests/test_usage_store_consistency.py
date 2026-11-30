@@ -10,6 +10,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import usage_store
 
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+MODEL_TOKEN_KEYS = (
+    "inputTokens", "outputTokens", "cacheReadTokens",
+    "cacheCreationTokens", "totalTokens",
+)
+
+
+class DuplicateModelRowTests(unittest.TestCase):
+    def test_a_day_has_no_two_models_with_identical_token_components(self):
+        for path in sorted((REPO_ROOT / "data").glob("*/*.json")):
+            store = json.loads(path.read_text(encoding="utf-8"))
+            for day, entry in store.items():
+                seen: dict[tuple[int, ...], str] = {}
+                for name, payload in entry.get("models", {}).items():
+                    if not isinstance(payload, dict):
+                        continue
+                    signature = tuple(payload.get(key, 0) for key in MODEL_TOKEN_KEYS)
+                    if not any(signature):
+                        continue
+                    self.assertNotIn(
+                        signature, seen,
+                        f"{path.relative_to(REPO_ROOT)}: {day}: {name} duplicates {seen.get(signature)}",
+                    )
+                    seen[signature] = name
+
+
 class CostCoverageTests(unittest.TestCase):
     def test_combined_model_history_does_not_claim_a_fully_priced_observation(self):
         with tempfile.TemporaryDirectory() as raw:
