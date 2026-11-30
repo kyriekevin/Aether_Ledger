@@ -40,6 +40,31 @@ class PricingTableTests(unittest.TestCase):
         self.assertEqual((old_flash["input"], old_flash["output"]), (0.14, 0.28))
         self.assertEqual((new_flash["input"], new_flash["output"]), (0.44, 1.32))
 
+    def test_gemini_4_rates_match_the_official_pricing_page(self) -> None:
+        hydrogen = pricing.active_rate("gemini-4-hydrogen", date(2026, 11, 30))
+        self.assertEqual(
+            (hydrogen["input"], hydrogen["output"], hydrogen["cacheRead"]),
+            (1.5, 7.5, 0.075),
+        )
+        neon = pricing.active_rate("gemini-4-neon", date(2026, 11, 30))
+        self.assertEqual(
+            (neon["input"], neon["output"], neon["cacheRead"]), (3.0, 15.0, 0.15)
+        )
+
+    def test_gemini_4_argon_and_carbon_double_on_december_first(self) -> None:
+        for model in ("gemini-4-argon", "gemini-4-carbon"):
+            with self.subTest(model=model):
+                before = pricing.active_rate(model, date(2026, 11, 30))
+                after = pricing.active_rate(model, date(2026, 12, 1))
+                self.assertEqual((before["input"], before["output"]), (2.0, 10.0))
+                self.assertEqual((after["input"], after["output"]), (4.0, 20.0))
+
+    def test_gemini_4_effort_suffixes_normalise_to_the_base_model(self) -> None:
+        self.assertEqual(
+            pricing.active_rate("gemini-4-hydrogen-high", date(2026, 11, 30))["input"],
+            1.5,
+        )
+
     def test_unknown_and_explicitly_unpriced_models_cost_zero(self) -> None:
         tokens = {"inputTokens": 1_000_000}
         self.assertEqual(
