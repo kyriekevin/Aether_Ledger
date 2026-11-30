@@ -44,7 +44,11 @@ DEFAULT_ROOTS = (
 
 
 def unique_roots(roots=DEFAULT_ROOTS) -> list[Path]:
-    """Keep one root per set of conversation files, preferring the first listed."""
+    """Drop roots whose conversation files overlap an already accepted root.
+
+    A partial copy is skipped whole rather than merged: ccusage cannot be told to
+    read some of a root's files, so keeping it would count the overlap twice.
+    """
     accepted: list[Path] = []
     seen: set[str] = set()
     for root in roots:
@@ -53,7 +57,7 @@ def unique_roots(roots=DEFAULT_ROOTS) -> list[Path]:
         if not directory.is_dir():
             continue
         names = {path.name for path in directory.glob("*.db")}
-        if not names or names <= seen:
+        if not names or names & seen:
             continue
         accepted.append(root)
         seen |= names

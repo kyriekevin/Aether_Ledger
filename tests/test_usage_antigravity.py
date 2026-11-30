@@ -41,6 +41,19 @@ class AntigravityFetchTests(unittest.TestCase):
                 [live, extra],
             )
 
+    def test_a_partially_copied_directory_is_skipped_whole(self) -> None:
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            live = root / "antigravity"
+            partial = root / "antigravity-backup"
+            (live / "conversations").mkdir(parents=True)
+            (live / "conversations" / "shared.db").write_bytes(b"")
+            (partial / "conversations").mkdir(parents=True)
+            (partial / "conversations" / "shared.db").write_bytes(b"")
+            (partial / "conversations" / "extra.db").write_bytes(b"")
+
+            self.assertEqual(usage_antigravity.unique_roots((live, partial)), [live])
+
     def test_no_conversations_means_no_ccusage_call(self) -> None:
         with tempfile.TemporaryDirectory() as raw, \
                 patch.object(usage_antigravity, "unique_roots", return_value=[]), \
