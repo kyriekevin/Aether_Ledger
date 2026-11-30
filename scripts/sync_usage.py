@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Callable
 
 import usage_ccusage
+import usage_antigravity
 import usage_git
 import usage_schema
 import usage_store
@@ -42,6 +43,9 @@ def collect_usage(since: date) -> tuple[dict[str, list[dict]], set[str]]:
         empty=([], []),
     )
     observations = {
+        "antigravity": _read(
+            "antigravity", lambda: usage_antigravity.fetch_daily_since(since), failures,
+        ),
         "claude": claude, "codex": codex,
         "traex": _read(
             "traex", lambda: usage_ccusage.fetch_codex_home_daily(

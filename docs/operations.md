@@ -10,6 +10,7 @@ input/output/cache components remain necessary for pricing and reconciliation.
 
 | Store | Source |
 | --- | --- |
+| `antigravity.json` | ccusage Antigravity adapter over `~/.gemini/antigravity` conversation databases |
 | `claude.json` | ccusage Claude logs, including Trae-launched Claude sessions in the same log tree |
 | `codex.json` | ccusage ordinary Codex logs |
 | `codex-multica.json` | Historical only: no longer collected, retained for past Multica Codex usage |
@@ -19,6 +20,12 @@ Each source retains a separate cumulative store to avoid mixing its high-water m
 source. Multica collection is retired: the historical `codex-multica.json` stores are not updated
 and still contribute to the dashboard. DSH and OpenCode are no longer collected, and their stores
 have been removed.
+
+Antigravity keeps usage in per-conversation SQLite files and prunes them, so its store is written
+the same way as the others. The adapter reports no speed or long-context tier, so Antigravity days
+are priced at the standard official rate. Model ids the pinned ccusage revision cannot resolve
+(`model_placeholder_m*`) are mapped in `scripts/usage_antigravity.py`; remove an entry once the pin
+is newer than ccusage 20.1.2, which resolves them itself.
 
 No Multica configuration is read. A leftover `~/.config/token-activity/multica.json` and
 `MULTICA_*` launchd variables are no longer used; `make health` flags them until you delete the

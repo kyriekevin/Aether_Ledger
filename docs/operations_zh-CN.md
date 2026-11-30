@@ -8,12 +8,15 @@
 
 | 数据文件 | 来源 |
 | --- | --- |
+| `antigravity.json` | ccusage 的 Antigravity 适配器读取 `~/.gemini/antigravity` 的会话数据库 |
 | `claude.json` | ccusage 读取 Claude 日志，包括写入同一日志目录的 Trae 启动的 Claude 会话 |
 | `codex.json` | ccusage 读取普通 Codex 日志 |
 | `codex-multica.json` | 仅保留历史：不再采集，只用于过去的 Multica Codex 用量 |
 | `traex.json` | ccusage 的 Codex 解析器读取 TRAE CLI 目录，并统一模型名称 |
 
 每个来源保留独立累计文件，避免混用累计上限。Multica 已停止采集，历史 `codex-multica.json` 不再更新，但仍计入看板。DSH 和 OpenCode 已不再采集，对应数据文件已移除。
+
+Antigravity 的用量存在按会话拆分的 SQLite 文件里，而且会被清理，所以同样写入独立累计文件。适配器不提供 speed 和长上下文档位，Antigravity 按官方标准价计费。pinned ccusage 版本还解析不了的模型 ID（`model_placeholder_m*`）在 `scripts/usage_antigravity.py` 里映射；ccusage 20.1.2 起能自行解析，升级后删掉对应条目即可。
 
 现在不读取任何 Multica 配置。残留的 `~/.config/token-activity/multica.json` 和 launchd 里的 `MULTICA_*` 变量不再使用；`make health` 会提示，删掉该文件并执行 `make install` 即可清掉。`data/multica.json` 保留为历史任务元数据，不计入 token 总额。
 

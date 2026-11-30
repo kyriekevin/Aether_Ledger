@@ -11,6 +11,7 @@ DATA_REPO_DIR = Path(__file__).resolve().parents[1]
 EPOCH = date(2024, 1, 1)
 
 AGENT_STORES = {
+    "antigravity": "antigravity.json",
     "claude": "claude.json",
     "codex": "codex.json",
     "traex": "traex.json",
@@ -53,6 +54,11 @@ def _normalise_model(name: str) -> str:
     route, _, model = lowered.partition("/")
     if route in {"traex", "traex-cn", "traex-sg"} and model:
         lowered = model
+    if lowered.startswith("gemini-4-"):
+        for suffix in ("-high", "-medium", "-low"):
+            if lowered.endswith(suffix):
+                lowered = lowered[: -len(suffix)]
+                break
     for prefix, real in _ALIAS_PREFIXES:
         if lowered.startswith(prefix):
             return real
