@@ -1,0 +1,23 @@
+{
+  "2026-11-30": {
+    "costSource": "official",
+    "models": {
+      "claude-opus-4-6": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 562173,
+        "inputTokens": 251570,
+        "outputTokens": 7103,
+        "totalTokens": 820846
+      },
+      "gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 8469079,
+        "inputTokens": 280503,
+        "outputTokens": 23315,
+        "totalTokens": 8772897
+      }
+    },
+    "totalCost": 2.947309425,
+    "totalTokens": 9637377
+  }
+}

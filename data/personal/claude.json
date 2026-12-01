@@ -33,5 +33,19 @@
     },
     "totalCost": 0.0,
     "totalTokens": 6595533
+  },
+  "2026-12-01": {
+    "costSource": "unpriced",
+    "models": {
+      "agy-cli/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 21942,
+        "outputTokens": 37,
+        "totalTokens": 21979
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 21979
   }
 }

@@ -1,0 +1,51 @@
+{
+  "2026-11-30": {
+    "costSource": "unpriced",
+    "models": {
+      "gemini-3.8-flash-low": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 9452,
+        "outputTokens": 1,
+        "totalTokens": 9453
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 9453
+  },
+  "2026-12-01": {
+    "costSource": "unpriced",
+    "models": {
+      "model_placeholder_m526": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 19764395,
+        "inputTokens": 1712883,
+        "outputTokens": 69402,
+        "totalTokens": 21546680
+      },
+      "model_placeholder_m527": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 697926,
+        "inputTokens": 256951,
+        "outputTokens": 2208,
+        "totalTokens": 957085
+      },
+      "model_placeholder_m532": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 17013,
+        "outputTokens": 2,
+        "totalTokens": 17015
+      },
+      "model_placeholder_m533": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 9505857,
+        "inputTokens": 288140,
+        "outputTokens": 11807,
+        "totalTokens": 9805804
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 32404039
+  }
+}
