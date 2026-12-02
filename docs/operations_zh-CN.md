@@ -17,7 +17,7 @@
 
 每个来源保留独立累计文件，避免混用累计上限。Multica 已停止采集，历史 `codex-multica.json` 不再更新，但仍计入看板。DSH 和 OpenCode 已不再采集，对应数据文件已移除。
 
-DeepSeek 用量只来自 Persona 路由到 DeepSeek launcher 的调用；经 Claude launcher 的调用已通过 Claude Code 进入 `claude.json`，不会重复读取。Persona 从 2026-12-02 才开始记录 `model_usage`，更早的日期没有数据。每次运行都会完整重读日志，数据文件保留较大的值，因此重复运行不会重复累加。Persona 未能上报用量的调用没有 token 数，会被跳过。Persona 的 `input_tokens` 和 `cache_read_input_tokens` 按上报值分别存为独立分量。Persona 把模型称为 `deepseek-flash`，按 `deepseek-v4.1-flash` 定价。每台运行 Persona 的机器读取自己的日志，写入自己角色的数据文件。
+DeepSeek 用量只来自 Persona 路由到 DeepSeek launcher 的调用；经 Claude launcher 的调用已通过 Claude Code 进入 `claude.json`，不会重复读取。Persona 从 2026-12-02 才开始记录 `model_usage`，更早的日期没有数据。每次运行都会完整重读日志，数据文件保留较大的值，因此重复运行不会重复累加。不属于公开 `deepseek-*` 名称的模型会记为 `unknown`。Persona 未能上报用量的调用没有 token 数，会被跳过。Persona 的 `input_tokens` 和 `cache_read_input_tokens` 按上报值分别存为独立分量。Persona 把模型称为 `deepseek-flash`，按 `deepseek-v4.1-flash` 定价。每台运行 Persona 的机器读取自己的日志，写入自己角色的数据文件。
 
 Antigravity 的用量存在按会话拆分的 SQLite 文件里，而且会被清理，所以同样写入独立累计文件。适配器不提供 speed 和长上下文档位，Antigravity 按官方标准价计费。固定的 ccusage 版本能解析 Antigravity 的内部模型 ID；仍显示为 `model_placeholder_m*` 的模型会保留原名并按未定价处理。
 

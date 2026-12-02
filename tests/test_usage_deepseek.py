@@ -68,6 +68,14 @@ class DeepseekFetchTests(unittest.TestCase):
         self.assertEqual(row["costSource"], "official")
         self.assertAlmostEqual(row["totalCost"], 0.3 + 1.2 + 0.006)
 
+    def test_non_public_model_names_are_bucketed_as_unknown(self) -> None:
+        rows = self.fetch(
+            line("2026/12/02 09:00:00", "launcher.deepseek", "corp-gateway.internal/secret-model"),
+            line("2026/12/02 09:00:01", "launcher.deepseek", "deepseek-flash"),
+        )
+        self.assertEqual(set(rows[0]["models"]), {"unknown", "deepseek-v4.1-flash"})
+        self.assertEqual(rows[0]["totalTokens"], 340)
+
     def test_a_missing_log_reads_as_empty(self) -> None:
         self.assertEqual(usage_deepseek.fetch_daily_since(date(2026, 1, 1), Path("/nonexistent/log")), [])
 

@@ -34,9 +34,15 @@ _LINE = re.compile(
 )
 
 
+# Only public DeepSeek model slugs may become store keys: a gateway behind the
+# launcher could report an internal identifier, and the store is published.
+_PUBLIC_MODEL = re.compile(r"^deepseek-[a-z0-9][a-z0-9.\-]*$")
+
+
 def _model_name(raw: str) -> str:
     lowered = raw.lower()
-    return usage_schema._normalise_model(MODEL_ALIASES.get(lowered, lowered))
+    name = usage_schema._normalise_model(MODEL_ALIASES.get(lowered, lowered))
+    return name if _PUBLIC_MODEL.match(name) else "unknown"
 
 
 def _day(stamp: str) -> date:

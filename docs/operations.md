@@ -25,7 +25,7 @@ have been removed.
 DeepSeek usage comes only from calls Persona routes to its DeepSeek launcher; calls through the
 Claude launcher already reach `claude.json` through Claude Code and are not read again. Persona began
 logging `model_usage` on 2026-12-02, so earlier days have no data. The log is re-read in full on every
-run and the store keeps the larger value, so repeated runs do not double count. Calls whose usage
+run and the store keeps the larger value, so repeated runs do not double count. Model names outside the public `deepseek-*` slugs are stored as `unknown`. Calls whose usage
 Persona could not report carry no tokens and are skipped. Persona's `input_tokens` and
 `cache_read_input_tokens` are stored as separate components, as reported. Persona names the model
 `deepseek-flash`, which is priced as `deepseek-v4.1-flash`. Each machine that runs Persona reads its
