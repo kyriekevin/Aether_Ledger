@@ -9,7 +9,7 @@ COUNTS = ("calls", "identifiedCalls", "totalTokens", *COMPONENTS, "pricedCalls")
 METRICS = ("usage", "modelEffort", "speed", "cost", "quota")
 SOURCES = {
     "antigravity": "antigravity", "codex": "codex", "codex-multica": "codex",
-    "claude": "claude", "traex": "traex",
+    "claude": "claude", "deepseek": "deepseek", "traex": "traex",
 }
 RUN_METRIC_VERSIONS = {"runs": 1, "runDuration": 1, "runConfiguration": 1, "runUsage": 1}
 STATUSES = ("completed", "failed", "cancelled", "running", "queued", "unknown")

@@ -25,12 +25,12 @@ from pricing import load_pricing, standard_cost
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = REPO_ROOT / "assets" / "token-activity.svg"
 AGENT_FILES = frozenset({
-    "antigravity.json", "claude.json", "codex.json", "codex-multica.json", "traex.json",
+    "antigravity.json", "claude.json", "codex.json", "codex-multica.json", "deepseek.json", "traex.json",
 })
 IGNORED_PARTS = frozenset({".git", ".venv", "__pycache__"})
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 ROLE_ORDER = ("work", "personal", "devbox")
-AGENT_ORDER = ("antigravity", "claude", "codex", "codex-multica", "traex")
+AGENT_ORDER = ("antigravity", "claude", "codex", "codex-multica", "deepseek", "traex")
 LEVEL_CLASSES = tuple(f"heatmap-level-{level}" for level in range(5))
 WIDTH = 1180
 CARD_X = 16

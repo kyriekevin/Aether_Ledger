@@ -16,6 +16,7 @@ from typing import Callable
 
 import usage_ccusage
 import usage_antigravity
+import usage_deepseek
 import usage_git
 import usage_schema
 import usage_store
@@ -47,6 +48,9 @@ def collect_usage(since: date) -> tuple[dict[str, list[dict]], set[str]]:
             "antigravity", lambda: usage_antigravity.fetch_daily_since(since), failures,
         ),
         "claude": claude, "codex": codex,
+        "deepseek": _read(
+            "deepseek", lambda: usage_deepseek.fetch_daily_since(since), failures,
+        ),
         "traex": _read(
             "traex", lambda: usage_ccusage.fetch_codex_home_daily(
                 since, usage_ccusage.TRAEX_CODEX_HOME, lowercase_models=True,

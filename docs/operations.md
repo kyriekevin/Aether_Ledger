@@ -13,6 +13,7 @@ input/output/cache components remain necessary for pricing and reconciliation.
 | `antigravity.json` | ccusage Antigravity adapter over `~/.gemini/antigravity` conversation databases |
 | `claude.json` | ccusage Claude logs, including Trae-launched Claude sessions in the same log tree |
 | `codex.json` | ccusage ordinary Codex logs |
+| `deepseek.json` | Persona's DeepSeek API calls, read from the `model_usage` lines of its assistant manager log (`~/.persona/managers/assistant/manager.log`) |
 | `codex-multica.json` | Historical only: no longer collected, retained for past Multica Codex usage |
 | `traex.json` | ccusage Codex parser over the TRAE CLI home, with normalized model names |
 
@@ -20,6 +21,15 @@ Each source retains a separate cumulative store to avoid mixing its high-water m
 source. Multica collection is retired: the historical `codex-multica.json` stores are not updated
 and still contribute to the dashboard. DSH and OpenCode are no longer collected, and their stores
 have been removed.
+
+DeepSeek usage comes only from calls Persona routes to its DeepSeek launcher; calls through the
+Claude launcher already reach `claude.json` through Claude Code and are not read again. Persona began
+logging `model_usage` on 2026-12-02, so earlier days have no data. The log is re-read in full on every
+run and the store keeps the larger value, so repeated runs do not double count. Calls whose usage
+Persona could not report carry no tokens and are skipped. Persona's `input_tokens` and
+`cache_read_input_tokens` are stored as separate components, as reported. Persona names the model
+`deepseek-flash`, which is priced as `deepseek-v4.1-flash`. Each machine that runs Persona reads its
+own log and writes its own role's store.
 
 Antigravity keeps usage in per-conversation SQLite files and prunes them, so its store is written
 the same way as the others. The adapter reports no speed or long-context tier, so Antigravity days
