@@ -40,12 +40,47 @@
       "agy-cli/gemini-4-neon": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 0,
-        "inputTokens": 21942,
-        "outputTokens": 37,
-        "totalTokens": 21979
+        "inputTokens": 44317,
+        "outputTokens": 71,
+        "totalTokens": 44388
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 21979
+    "totalTokens": 44388
+  },
+  "2026-12-02": {
+    "costSource": "unpriced",
+    "models": {
+      "agy-cli/claude-sonnet-5-5": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 8339586,
+        "inputTokens": 931672,
+        "outputTokens": 58429,
+        "totalTokens": 9329687
+      },
+      "agy-cli/gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 129671,
+        "inputTokens": 105589,
+        "outputTokens": 16056,
+        "totalTokens": 251316
+      },
+      "agy-cli/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 22405,
+        "outputTokens": 32,
+        "totalTokens": 22437
+      },
+      "deepseek-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 23586048,
+        "inputTokens": 431193,
+        "outputTokens": 214306,
+        "totalTokens": 24231547
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 33834987
   }
 }

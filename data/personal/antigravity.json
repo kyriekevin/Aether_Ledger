@@ -16,12 +16,26 @@
   "2026-12-01": {
     "costSource": "unpriced",
     "models": {
+      "gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 21074834,
+        "inputTokens": 2287628,
+        "outputTokens": 72633,
+        "totalTokens": 23435095
+      },
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 10144069,
+        "inputTokens": 314950,
+        "outputTokens": 13612,
+        "totalTokens": 10472631
+      },
       "model_placeholder_m526": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 19764395,
-        "inputTokens": 1712883,
-        "outputTokens": 69402,
-        "totalTokens": 21546680
+        "cacheReadTokens": 20376908,
+        "inputTokens": 2030677,
+        "outputTokens": 70425,
+        "totalTokens": 22478010
       },
       "model_placeholder_m527": {
         "cacheCreationTokens": 0,
@@ -39,13 +53,34 @@
       },
       "model_placeholder_m533": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 9505857,
-        "inputTokens": 288140,
-        "outputTokens": 11807,
-        "totalTokens": 9805804
+        "cacheReadTokens": 10144069,
+        "inputTokens": 297937,
+        "outputTokens": 13610,
+        "totalTokens": 10455616
       }
     },
-    "totalCost": 0.0,
-    "totalTokens": 32404039
+    "totalCost": 8.2274424,
+    "totalTokens": 67815452
+  },
+  "2026-12-02": {
+    "costSource": "unpriced",
+    "models": {
+      "gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 4694781,
+        "inputTokens": 235821,
+        "outputTokens": 4983,
+        "totalTokens": 4935585
+      },
+      "model_placeholder_m526": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 3631273,
+        "inputTokens": 219051,
+        "outputTokens": 3962,
+        "totalTokens": 3854286
+      }
+    },
+    "totalCost": 0.7432125749999999,
+    "totalTokens": 8789871
   }
 }
