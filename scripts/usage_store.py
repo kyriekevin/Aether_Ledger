@@ -36,6 +36,15 @@ def _canonical_model_totals(models: dict) -> dict[str, dict]:
     return canonical
 
 
+def _signature(model: dict) -> tuple[int, ...] | None:
+    """Token components that identify one model's usage; None when it has none."""
+    values = tuple(model.get(key, 0) for key in (
+        "inputTokens", "outputTokens", "cacheReadTokens",
+        "cacheCreationTokens", "totalTokens",
+    ))
+    return values if any(values) else None
+
+
 def _merge_routing(prev: dict, current: dict, *, replace: bool) -> dict:
     if replace:
         return current
@@ -183,6 +192,14 @@ def merge_with_cumulative(
             current_models = _canonical_model_totals(entry["models"])
             for model, current in current_models.items():
                 previous = merged_models.get(model)
+                signature = _signature(current)
+                if previous is None and signature is not None and signature in {
+                    _signature(row) for row in merged_models.values()
+                }:
+                    # A stored row under another name already holds these exact
+                    # tokens: the same calls were counted under a routed alias.
+                    # Keep the stored label rather than counting them twice.
+                    continue
                 current_tokens = current["totalTokens"]
                 previous_tokens = previous["totalTokens"] if previous else 0
                 if current_tokens >= previous_tokens:

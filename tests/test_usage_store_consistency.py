@@ -36,6 +36,23 @@ class DuplicateModelRowTests(unittest.TestCase):
                     seen[signature] = name
 
 
+class RoutedAliasMergeTests(unittest.TestCase):
+    def day(self, model: str) -> list[dict]:
+        tokens = {"inputTokens": 70, "outputTokens": 10, "cacheReadTokens": 20,
+                  "cacheCreationTokens": 0, "totalTokens": 100}
+        return [{"date": "2026-07-12", "totalTokens": 100, "totalCost": 1.0,
+                 "models": {model: tokens}, "costSource": "official"}]
+
+    def test_a_reobserved_alias_does_not_duplicate_a_stored_row(self):
+        with tempfile.TemporaryDirectory() as raw:
+            path = Path(raw) / "codex.json"
+            usage_store.merge_with_cumulative(self.day("gpt-5.5"), path)
+            usage_store.merge_with_cumulative(self.day("gpt-5.4"), path)
+            day = json.loads(path.read_text())["2026-07-12"]
+            self.assertEqual(list(day["models"]), ["gpt-5.5"])
+            self.assertEqual(day["totalTokens"], 100)
+
+
 class CostCoverageTests(unittest.TestCase):
     def test_combined_model_history_does_not_claim_a_fully_priced_observation(self):
         with tempfile.TemporaryDirectory() as raw:
