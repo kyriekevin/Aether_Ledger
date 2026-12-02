@@ -16,7 +16,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 AGENT_FILES = frozenset({
-    "antigravity.json", "claude.json", "codex.json", "codex-multica.json", "traex.json",
+    "antigravity.json", "claude.json", "codex.json", "codex-multica.json", "deepseek.json", "traex.json",
 })
 DURABLE_NODES = frozenset({"work", "personal", "devbox"})
 FORBIDDEN_TEXT = (

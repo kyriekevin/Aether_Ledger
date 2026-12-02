@@ -13,6 +13,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import sync_usage
 import usage_antigravity
+import usage_deepseek
 import usage_ccusage
 import usage_git
 import usage_schema
@@ -35,6 +36,8 @@ class PipelineTests(unittest.TestCase):
             usage_ccusage, "fetch_daily_since", return_value=(row(11), row(22))))
         self.antigravity = self.stack.enter_context(patch.object(
             usage_antigravity, "fetch_daily_since", return_value=row(33)))
+        self.deepseek = self.stack.enter_context(patch.object(
+            usage_deepseek, "fetch_daily_since", return_value=row(44)))
         self.traex = self.stack.enter_context(patch.object(
             usage_ccusage, "fetch_codex_home_daily", return_value=row(55)))
         self.stack.enter_context(patch.object(usage_git, "_current_branch", return_value="usage/2026-09-07"))
@@ -49,7 +52,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_each_reader_reaches_its_own_store(self):
         self.assertEqual(sync_usage._sync("data/work", no_push=True), 0)
-        for name, tokens in {"antigravity": 33, "claude": 11, "codex": 22, "traex": 55}.items():
+        for name, tokens in {"antigravity": 33, "claude": 11, "codex": 22, "deepseek": 44, "traex": 55}.items():
             self.assertEqual(self.stored(name)["2026-09-07"]["totalTokens"], tokens)
         self.push.assert_not_called()
 

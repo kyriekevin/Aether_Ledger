@@ -14,6 +14,7 @@ AGENT_STORES = {
     "antigravity": "antigravity.json",
     "claude": "claude.json",
     "codex": "codex.json",
+    "deepseek": "deepseek.json",
     "traex": "traex.json",
 }
 

@@ -15,7 +15,7 @@ from pathlib import Path
 
 GENERATED_STORE = re.compile(
     r"^data/(?:work|personal|devbox)/"
-    r"(?:antigravity|claude|codex|codex-multica|traex|statistics|issue-activity)\.json$"
+    r"(?:antigravity|claude|codex|codex-multica|deepseek|traex|statistics|issue-activity)\.json$"
     # The retained Multica task aggregate is machine-independent, so it sits at
     # the data root rather than under a node label; conflicts resolve the same way.
     r"|^data/multica\.json$"

@@ -38,7 +38,7 @@ from usage_schema import _normalise_model
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO_ROOT / "data"
 AGENT_FILES = frozenset({
-    "antigravity.json", "claude.json", "codex.json", "codex-multica.json", "traex.json",
+    "antigravity.json", "claude.json", "codex.json", "codex-multica.json", "deepseek.json", "traex.json",
 })
 
 
