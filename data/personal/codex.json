@@ -738,7 +738,7 @@
     "totalTokens": 9785905
   },
   "2026-07-13": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -775,7 +775,7 @@
     "totalTokens": 3466710
   },
   "2026-07-14": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1059,7 +1059,7 @@
     "totalTokens": 12381103
   },
   "2026-08-07": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1251,7 +1251,7 @@
     "totalTokens": 2579972
   },
   "2026-08-11": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1412,7 +1412,7 @@
     "totalTokens": 5255760
   },
   "2026-08-17": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1471,7 +1471,7 @@
     "totalTokens": 6596734
   },
   "2026-08-20": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1527,7 +1527,7 @@
     "totalTokens": 19663961
   },
   "2026-08-22": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1583,7 +1583,7 @@
     "totalTokens": 11595639
   },
   "2026-08-23": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1656,7 +1656,7 @@
     "totalTokens": 48057207
   },
   "2026-08-29": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1728,7 +1728,7 @@
     "totalTokens": 16529708
   },
   "2026-08-30": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1784,7 +1784,7 @@
     "totalTokens": 28598182
   },
   "2026-09-02": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
