@@ -6017,13 +6017,20 @@
       },
       "group/deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 8621312,
-        "inputTokens": 504971,
-        "outputTokens": 62560,
-        "totalTokens": 9188843
+        "cacheReadTokens": 16392448,
+        "inputTokens": 812089,
+        "outputTokens": 128576,
+        "totalTokens": 17333113
+      },
+      "group/gpt-6-astra": {
+        "cacheCreationTokens": 162453,
+        "cacheReadTokens": 600935,
+        "inputTokens": 42,
+        "outputTokens": 3513,
+        "totalTokens": 766943
       }
     },
     "totalCost": 0.08048388000000001,
-    "totalTokens": 12000535
+    "totalTokens": 20911748
   }
 }
