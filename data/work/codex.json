@@ -6017,10 +6017,10 @@
       },
       "group/deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 16468352,
-        "inputTokens": 818311,
-        "outputTokens": 156598,
-        "totalTokens": 17443261
+        "cacheReadTokens": 16653824,
+        "inputTokens": 831077,
+        "outputTokens": 191032,
+        "totalTokens": 17675933
       },
       "group/gpt-6-astra": {
         "cacheCreationTokens": 182255,
@@ -6031,6 +6031,6 @@
       }
     },
     "totalCost": 0.08048388000000001,
-    "totalTokens": 21568320
+    "totalTokens": 21800992
   }
 }
