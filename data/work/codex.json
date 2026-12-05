@@ -6010,13 +6010,13 @@
     "models": {
       "group/deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 172288,
-        "inputTokens": 6890,
-        "outputTokens": 11569,
-        "totalTokens": 190747
+        "cacheReadTokens": 265600,
+        "inputTokens": 9524,
+        "outputTokens": 15005,
+        "totalTokens": 290129
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 190747
+    "totalTokens": 290129
   }
 }
