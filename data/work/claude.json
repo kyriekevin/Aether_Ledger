@@ -1697,6 +1697,13 @@
   "2026-12-05": {
     "costSource": "unpriced",
     "models": {
+      "agy-cli/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 29488,
+        "outputTokens": 18,
+        "totalTokens": 29506
+      },
       "deepseek-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 0,
@@ -1706,6 +1713,6 @@
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 215442
+    "totalTokens": 244948
   }
 }

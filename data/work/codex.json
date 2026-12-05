@@ -6010,20 +6010,20 @@
     "models": {
       "gpt-5.6-luna": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 1405312,
-        "inputTokens": 78875,
-        "outputTokens": 3524,
-        "totalTokens": 1487711
+        "cacheReadTokens": 2705664,
+        "inputTokens": 100863,
+        "outputTokens": 5165,
+        "totalTokens": 2811692
       },
       "group/deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 5912064,
-        "inputTokens": 211179,
-        "outputTokens": 46755,
-        "totalTokens": 6169998
+        "cacheReadTokens": 8621312,
+        "inputTokens": 504971,
+        "outputTokens": 62560,
+        "totalTokens": 9188843
       }
     },
-    "totalCost": 0.04811004,
-    "totalTokens": 7657709
+    "totalCost": 0.08048388000000001,
+    "totalTokens": 12000535
   }
 }
