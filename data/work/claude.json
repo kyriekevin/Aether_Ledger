@@ -1714,5 +1714,26 @@
     },
     "totalCost": 0.0,
     "totalTokens": 244948
+  },
+  "2026-12-08": {
+    "costSource": "unpriced",
+    "models": {
+      "agy-cli/claude-opus-5-5": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 162773,
+        "inputTokens": 94025,
+        "outputTokens": 4126,
+        "totalTokens": 260924
+      },
+      "agy-cli/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 21318942,
+        "inputTokens": 2727759,
+        "outputTokens": 156343,
+        "totalTokens": 24203044
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 24463968
   }
 }

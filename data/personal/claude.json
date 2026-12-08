@@ -124,5 +124,19 @@
     },
     "totalCost": 0.0,
     "totalTokens": 57316546
+  },
+  "2026-12-08": {
+    "costSource": "unpriced",
+    "models": {
+      "deepseek-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 8907648,
+        "inputTokens": 114328,
+        "outputTokens": 59025,
+        "totalTokens": 9081001
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 9081001
   }
 }
