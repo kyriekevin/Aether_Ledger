@@ -31,6 +31,9 @@ TRAEX_CODEX_HOME = Path.home() / ".trae" / "cli"
 CCUSAGE_CODEX_CMD = [*CCUSAGE_RUNNER, "codex", "daily", "--json"]
 
 _SESSION_MODEL_RE = re.compile(r'("model"\s*:\s*")([^"]+)(")')
+# ccusage's Codex reader only parses millisecond precision; a session that
+# writes microseconds or nanoseconds aborts the whole day's read.
+_TIMESTAMP_FRACTION_RE = re.compile(r'(T\d{2}:\d{2}:\d{2}\.\d{3})\d+Z')
 
 _KNOWN_UNPRICED_PREFIXES = ("openrouter-", "seed-", "doubao-", "qwen-")
 
@@ -111,14 +114,15 @@ def fetch_daily_since(since: date) -> tuple[list[dict], list[dict]]:
 
 @contextmanager
 def _lowercased_codex_home(source: Path) -> Iterator[Path]:
-    """Yield a throwaway CODEX_HOME whose session model names are normalised.
+    """Yield a throwaway CODEX_HOME whose session bytes ccusage can parse.
 
     ccusage reads the session JSONLs itself and prices them internally, so we
     cannot fix a model name after the fact — the only lever we have is the bytes
-    ccusage reads. This mirrors `source/sessions` into a tempdir, rewriting just
-    the `"model":"…"` field on every line via _normalise_model (lowercase +
-    alias resolution), and hands back the tempdir root for use as CODEX_HOME. The
-    real `source` tree is never written.
+    ccusage reads. This mirrors `source/sessions` into a tempdir, rewriting the
+    `"model":"…"` field on every line via _normalise_model (lowercase + alias
+    resolution) and truncating sub-millisecond timestamp fractions, which
+    ccusage rejects outright, and hands back the tempdir root for use as
+    CODEX_HOME. The real `source` tree is never written.
 
     A source with no sessions (a machine that never ran traex) yields an empty
     mirror, which ccusage reports as no usage — the same as pointing it straight at
@@ -133,6 +137,7 @@ def _lowercased_codex_home(source: Path) -> Iterator[Path]:
                 dest = mirror_sessions / src.relative_to(sessions)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 text = src.read_text(encoding="utf-8")
+                text = _TIMESTAMP_FRACTION_RE.sub(r"\1Z", text)
                 dest.write_text(
                     _SESSION_MODEL_RE.sub(
                         lambda m: m.group(1) + usage_schema._normalise_model(m.group(2)) + m.group(3),
