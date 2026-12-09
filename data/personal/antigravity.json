@@ -82,5 +82,26 @@
     },
     "totalCost": 0.7432125749999999,
     "totalTokens": 8789871
+  },
+  "2026-12-09": {
+    "costSource": "unpriced",
+    "models": {
+      "gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 10265,
+        "outputTokens": 2,
+        "totalTokens": 10267
+      },
+      "gemini-pro-orchestrator-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 746854,
+        "inputTokens": 129242,
+        "outputTokens": 10587,
+        "totalTokens": 886683
+      }
+    },
+    "totalCost": 0.0154125,
+    "totalTokens": 906714
   }
 }

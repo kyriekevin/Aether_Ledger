@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="410" viewBox="0 0 1180 410" role="img" aria-labelledby="title desc">
-  <title id="title">AI compute activity through 2026-12-08</title>
-  <desc id="desc">$37.7K API-equivalent lifetime cost and 39.2B lifetime tokens across 214 active days; peak 1.1B tokens on 2026-10-12.</desc>
+  <title id="title">AI compute activity through 2026-12-09</title>
+  <desc id="desc">$37.4K API-equivalent lifetime cost and 40.9B lifetime tokens across 215 active days; peak 1.1B tokens on 2026-10-12.</desc>
   <style>
     .dashboard-background { fill: #eff1f5; }
     .dashboard-panel { fill: #e6e9ef; }
@@ -31,23 +31,23 @@
   </style>
   <rect class="dashboard-background" width="1180" height="410" rx="22"/>
   <rect class="dashboard-border" x="16" y="18" width="1148" height="112" rx="18" fill="none" stroke-width="2"/>
-  <text class="dashboard-accent" x="130.8" y="52" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="600">561M tokens</text>
-  <text class="dashboard-primary" x="130.8" y="78" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500">$31.30</text>
-  <text class="dashboard-muted" x="130.8" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">Latest · Dec 8</text>
+  <text class="dashboard-accent" x="130.8" y="52" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="600">180M tokens</text>
+  <text class="dashboard-primary" x="130.8" y="78" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500">$42.81</text>
+  <text class="dashboard-muted" x="130.8" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">Latest · Dec 9</text>
   <line class="dashboard-border" x1="245.6" y1="36" x2="245.6" y2="112" stroke-width="1"/>
-  <text class="dashboard-accent" x="360.4" y="52" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="600">2.1B tokens</text>
-  <text class="dashboard-primary" x="360.4" y="78" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500">$118</text>
+  <text class="dashboard-accent" x="360.4" y="52" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="600">2.4B tokens</text>
+  <text class="dashboard-primary" x="360.4" y="78" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500">$171</text>
   <text class="dashboard-muted" x="360.4" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">Month · Dec</text>
   <line class="dashboard-border" x1="475.2" y1="36" x2="475.2" y2="112" stroke-width="1"/>
-  <text class="dashboard-accent" x="590.0" y="52" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="600">39.2B tokens</text>
-  <text class="dashboard-primary" x="590.0" y="78" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500">$37.7K</text>
+  <text class="dashboard-accent" x="590.0" y="52" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="600">40.9B tokens</text>
+  <text class="dashboard-primary" x="590.0" y="78" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500">$37.4K</text>
   <text class="dashboard-muted" x="590.0" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">Lifetime</text>
   <line class="dashboard-border" x1="704.8" y1="36" x2="704.8" y2="112" stroke-width="1"/>
   <text class="dashboard-accent" x="819.6" y="52" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="600">1.1B tokens</text>
   <text class="dashboard-primary" x="819.6" y="78" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500">$199</text>
   <text class="dashboard-muted" x="819.6" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">Peak · Oct 12</text>
   <line class="dashboard-border" x1="934.4" y1="36" x2="934.4" y2="112" stroke-width="1"/>
-  <text class="dashboard-primary" x="1049.2" y="66" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="25" font-weight="600">214 days</text>
+  <text class="dashboard-primary" x="1049.2" y="66" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="25" font-weight="600">215 days</text>
   <text class="dashboard-muted" x="1049.2" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">Active days</text>
   <text class="dashboard-primary" x="16" y="174" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="500">Compute activity</text>
   <text class="dashboard-muted" x="16" y="231" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12">Mon</text>
@@ -443,7 +443,7 @@
   <rect class="heatmap-level-0" x="398" y="338" width="16" height="16" rx="4" data-date="2026-04-12" data-tokens="0" data-level="0">
     <title>2026-04-12: 0 tokens</title>
   </rect>
-  <rect class="heatmap-level-2" x="418" y="218" width="16" height="16" rx="4" data-date="2026-04-13" data-tokens="51804098" data-level="2">
+  <rect class="heatmap-level-1" x="418" y="218" width="16" height="16" rx="4" data-date="2026-04-13" data-tokens="51804098" data-level="1">
     <title>2026-04-13: 51.8M tokens</title>
   </rect>
   <rect class="heatmap-level-1" x="418" y="238" width="16" height="16" rx="4" data-date="2026-04-14" data-tokens="21629352" data-level="1">
@@ -581,7 +581,7 @@
   <rect class="heatmap-level-2" x="538" y="278" width="16" height="16" rx="4" data-date="2026-05-28" data-tokens="144880538" data-level="2">
     <title>2026-05-28: 145M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="538" y="298" width="16" height="16" rx="4" data-date="2026-05-29" data-tokens="146523087" data-level="3">
+  <rect class="heatmap-level-2" x="538" y="298" width="16" height="16" rx="4" data-date="2026-05-29" data-tokens="146523087" data-level="2">
     <title>2026-05-29: 147M tokens</title>
   </rect>
   <rect class="heatmap-level-1" x="538" y="318" width="16" height="16" rx="4" data-date="2026-05-30" data-tokens="45144856" data-level="1">
@@ -602,7 +602,7 @@
   <rect class="heatmap-level-1" x="558" y="278" width="16" height="16" rx="4" data-date="2026-06-04" data-tokens="47169279" data-level="1">
     <title>2026-06-04: 47.2M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="558" y="298" width="16" height="16" rx="4" data-date="2026-06-05" data-tokens="145607254" data-level="3">
+  <rect class="heatmap-level-2" x="558" y="298" width="16" height="16" rx="4" data-date="2026-06-05" data-tokens="145607254" data-level="2">
     <title>2026-06-05: 146M tokens</title>
   </rect>
   <rect class="heatmap-level-3" x="558" y="318" width="16" height="16" rx="4" data-date="2026-06-06" data-tokens="184095257" data-level="3">
@@ -704,7 +704,7 @@
   <rect class="heatmap-level-3" x="658" y="258" width="16" height="16" rx="4" data-date="2026-07-08" data-tokens="166408799" data-level="3">
     <title>2026-07-08: 166M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="658" y="278" width="16" height="16" rx="4" data-date="2026-07-09" data-tokens="251430889" data-level="4">
+  <rect class="heatmap-level-3" x="658" y="278" width="16" height="16" rx="4" data-date="2026-07-09" data-tokens="251430889" data-level="3">
     <title>2026-07-09: 251M tokens</title>
   </rect>
   <rect class="heatmap-level-2" x="658" y="298" width="16" height="16" rx="4" data-date="2026-07-10" data-tokens="99920210" data-level="2">
@@ -734,23 +734,23 @@
   <rect class="heatmap-level-3" x="678" y="318" width="16" height="16" rx="4" data-date="2026-07-18" data-tokens="187947083" data-level="3">
     <title>2026-07-18: 188M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="678" y="338" width="16" height="16" rx="4" data-date="2026-07-19" data-tokens="201877305" data-level="3">
-    <title>2026-07-19: 202M tokens</title>
+  <rect class="heatmap-level-4" x="678" y="338" width="16" height="16" rx="4" data-date="2026-07-19" data-tokens="265857379" data-level="4">
+    <title>2026-07-19: 266M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="698" y="218" width="16" height="16" rx="4" data-date="2026-07-20" data-tokens="178187450" data-level="3">
-    <title>2026-07-20: 178M tokens</title>
+  <rect class="heatmap-level-3" x="698" y="218" width="16" height="16" rx="4" data-date="2026-07-20" data-tokens="194291780" data-level="3">
+    <title>2026-07-20: 194M tokens</title>
   </rect>
   <rect class="heatmap-level-3" x="698" y="238" width="16" height="16" rx="4" data-date="2026-07-21" data-tokens="179730746" data-level="3">
     <title>2026-07-21: 180M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="698" y="258" width="16" height="16" rx="4" data-date="2026-07-22" data-tokens="206785928" data-level="3">
-    <title>2026-07-22: 207M tokens</title>
+  <rect class="heatmap-level-3" x="698" y="258" width="16" height="16" rx="4" data-date="2026-07-22" data-tokens="231557260" data-level="3">
+    <title>2026-07-22: 232M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="698" y="278" width="16" height="16" rx="4" data-date="2026-07-23" data-tokens="477377960" data-level="4">
-    <title>2026-07-23: 477M tokens</title>
+  <rect class="heatmap-level-4" x="698" y="278" width="16" height="16" rx="4" data-date="2026-07-23" data-tokens="565618148" data-level="4">
+    <title>2026-07-23: 566M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="698" y="298" width="16" height="16" rx="4" data-date="2026-07-24" data-tokens="156236265" data-level="3">
-    <title>2026-07-24: 156M tokens</title>
+  <rect class="heatmap-level-3" x="698" y="298" width="16" height="16" rx="4" data-date="2026-07-24" data-tokens="180399713" data-level="3">
+    <title>2026-07-24: 180M tokens</title>
   </rect>
   <rect class="heatmap-level-3" x="698" y="318" width="16" height="16" rx="4" data-date="2026-07-25" data-tokens="231832640" data-level="3">
     <title>2026-07-25: 232M tokens</title>
@@ -764,14 +764,14 @@
   <rect class="heatmap-level-3" x="718" y="238" width="16" height="16" rx="4" data-date="2026-07-28" data-tokens="214902813" data-level="3">
     <title>2026-07-28: 215M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="718" y="258" width="16" height="16" rx="4" data-date="2026-07-29" data-tokens="207551747" data-level="3">
-    <title>2026-07-29: 208M tokens</title>
+  <rect class="heatmap-level-4" x="718" y="258" width="16" height="16" rx="4" data-date="2026-07-29" data-tokens="267928939" data-level="4">
+    <title>2026-07-29: 268M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="718" y="278" width="16" height="16" rx="4" data-date="2026-07-30" data-tokens="260878185" data-level="4">
-    <title>2026-07-30: 261M tokens</title>
+  <rect class="heatmap-level-4" x="718" y="278" width="16" height="16" rx="4" data-date="2026-07-30" data-tokens="278021166" data-level="4">
+    <title>2026-07-30: 278M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="718" y="298" width="16" height="16" rx="4" data-date="2026-07-31" data-tokens="172678469" data-level="3">
-    <title>2026-07-31: 173M tokens</title>
+  <rect class="heatmap-level-3" x="718" y="298" width="16" height="16" rx="4" data-date="2026-07-31" data-tokens="187389202" data-level="3">
+    <title>2026-07-31: 187M tokens</title>
   </rect>
   <rect class="heatmap-level-2" x="718" y="318" width="16" height="16" rx="4" data-date="2026-08-01" data-tokens="103713370" data-level="2">
     <title>2026-08-01: 104M tokens</title>
@@ -782,14 +782,14 @@
   <rect class="heatmap-level-1" x="738" y="218" width="16" height="16" rx="4" data-date="2026-08-03" data-tokens="27634160" data-level="1">
     <title>2026-08-03: 27.6M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="738" y="238" width="16" height="16" rx="4" data-date="2026-08-04" data-tokens="327209812" data-level="4">
-    <title>2026-08-04: 327M tokens</title>
+  <rect class="heatmap-level-4" x="738" y="238" width="16" height="16" rx="4" data-date="2026-08-04" data-tokens="370639904" data-level="4">
+    <title>2026-08-04: 371M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="738" y="258" width="16" height="16" rx="4" data-date="2026-08-05" data-tokens="620524028" data-level="4">
-    <title>2026-08-05: 621M tokens</title>
+  <rect class="heatmap-level-4" x="738" y="258" width="16" height="16" rx="4" data-date="2026-08-05" data-tokens="865808705" data-level="4">
+    <title>2026-08-05: 866M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="738" y="278" width="16" height="16" rx="4" data-date="2026-08-06" data-tokens="557780083" data-level="4">
-    <title>2026-08-06: 558M tokens</title>
+  <rect class="heatmap-level-4" x="738" y="278" width="16" height="16" rx="4" data-date="2026-08-06" data-tokens="701955700" data-level="4">
+    <title>2026-08-06: 702M tokens</title>
   </rect>
   <rect class="heatmap-level-2" x="738" y="298" width="16" height="16" rx="4" data-date="2026-08-07" data-tokens="78042190" data-level="2">
     <title>2026-08-07: 78M tokens</title>
@@ -812,22 +812,22 @@
   <rect class="heatmap-level-4" x="758" y="278" width="16" height="16" rx="4" data-date="2026-08-13" data-tokens="254453824" data-level="4">
     <title>2026-08-13: 254M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="758" y="298" width="16" height="16" rx="4" data-date="2026-08-14" data-tokens="452497621" data-level="4">
-    <title>2026-08-14: 452M tokens</title>
+  <rect class="heatmap-level-4" x="758" y="298" width="16" height="16" rx="4" data-date="2026-08-14" data-tokens="580252710" data-level="4">
+    <title>2026-08-14: 580M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="758" y="318" width="16" height="16" rx="4" data-date="2026-08-15" data-tokens="328190289" data-level="4">
-    <title>2026-08-15: 328M tokens</title>
+  <rect class="heatmap-level-4" x="758" y="318" width="16" height="16" rx="4" data-date="2026-08-15" data-tokens="331861190" data-level="4">
+    <title>2026-08-15: 332M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="758" y="338" width="16" height="16" rx="4" data-date="2026-08-16" data-tokens="238841556" data-level="3">
-    <title>2026-08-16: 239M tokens</title>
+  <rect class="heatmap-level-4" x="758" y="338" width="16" height="16" rx="4" data-date="2026-08-16" data-tokens="396314154" data-level="4">
+    <title>2026-08-16: 396M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="778" y="218" width="16" height="16" rx="4" data-date="2026-08-17" data-tokens="677370501" data-level="4">
-    <title>2026-08-17: 677M tokens</title>
+  <rect class="heatmap-level-4" x="778" y="218" width="16" height="16" rx="4" data-date="2026-08-17" data-tokens="686028171" data-level="4">
+    <title>2026-08-17: 686M tokens</title>
   </rect>
   <rect class="heatmap-level-4" x="778" y="238" width="16" height="16" rx="4" data-date="2026-08-18" data-tokens="284518447" data-level="4">
     <title>2026-08-18: 285M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="778" y="258" width="16" height="16" rx="4" data-date="2026-08-19" data-tokens="250164622" data-level="4">
+  <rect class="heatmap-level-3" x="778" y="258" width="16" height="16" rx="4" data-date="2026-08-19" data-tokens="250164622" data-level="3">
     <title>2026-08-19: 250M tokens</title>
   </rect>
   <rect class="heatmap-level-1" x="778" y="278" width="16" height="16" rx="4" data-date="2026-08-20" data-tokens="19663961" data-level="1">
@@ -992,29 +992,29 @@
   <rect class="heatmap-level-4" x="938" y="218" width="16" height="16" rx="4" data-date="2026-10-12" data-tokens="1064889046" data-level="4">
     <title>2026-10-12: 1.1B tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="938" y="238" width="16" height="16" rx="4" data-date="2026-10-13" data-tokens="253526015" data-level="4">
+  <rect class="heatmap-level-3" x="938" y="238" width="16" height="16" rx="4" data-date="2026-10-13" data-tokens="253526015" data-level="3">
     <title>2026-10-13: 254M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="938" y="258" width="16" height="16" rx="4" data-date="2026-10-14" data-tokens="375293608" data-level="4">
-    <title>2026-10-14: 375M tokens</title>
+  <rect class="heatmap-level-4" x="938" y="258" width="16" height="16" rx="4" data-date="2026-10-14" data-tokens="386551914" data-level="4">
+    <title>2026-10-14: 387M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="938" y="278" width="16" height="16" rx="4" data-date="2026-10-15" data-tokens="441853175" data-level="4">
-    <title>2026-10-15: 442M tokens</title>
+  <rect class="heatmap-level-4" x="938" y="278" width="16" height="16" rx="4" data-date="2026-10-15" data-tokens="448140571" data-level="4">
+    <title>2026-10-15: 448M tokens</title>
   </rect>
   <rect class="heatmap-level-3" x="938" y="298" width="16" height="16" rx="4" data-date="2026-10-16" data-tokens="247656275" data-level="3">
     <title>2026-10-16: 248M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="938" y="318" width="16" height="16" rx="4" data-date="2026-10-17" data-tokens="281372289" data-level="4">
-    <title>2026-10-17: 281M tokens</title>
+  <rect class="heatmap-level-4" x="938" y="318" width="16" height="16" rx="4" data-date="2026-10-17" data-tokens="284889398" data-level="4">
+    <title>2026-10-17: 285M tokens</title>
   </rect>
-  <rect class="heatmap-level-2" x="938" y="338" width="16" height="16" rx="4" data-date="2026-10-18" data-tokens="90031530" data-level="2">
-    <title>2026-10-18: 90M tokens</title>
+  <rect class="heatmap-level-2" x="938" y="338" width="16" height="16" rx="4" data-date="2026-10-18" data-tokens="98376179" data-level="2">
+    <title>2026-10-18: 98.4M tokens</title>
   </rect>
   <rect class="heatmap-level-4" x="958" y="218" width="16" height="16" rx="4" data-date="2026-10-19" data-tokens="265029597" data-level="4">
     <title>2026-10-19: 265M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="958" y="238" width="16" height="16" rx="4" data-date="2026-10-20" data-tokens="331270804" data-level="4">
-    <title>2026-10-20: 331M tokens</title>
+  <rect class="heatmap-level-4" x="958" y="238" width="16" height="16" rx="4" data-date="2026-10-20" data-tokens="337195678" data-level="4">
+    <title>2026-10-20: 337M tokens</title>
   </rect>
   <rect class="heatmap-level-3" x="958" y="258" width="16" height="16" rx="4" data-date="2026-10-21" data-tokens="192094055" data-level="3">
     <title>2026-10-21: 192M tokens</title>
@@ -1040,8 +1040,8 @@
   <rect class="heatmap-level-2" x="978" y="258" width="16" height="16" rx="4" data-date="2026-10-28" data-tokens="70358367" data-level="2">
     <title>2026-10-28: 70.4M tokens</title>
   </rect>
-  <rect class="heatmap-level-2" x="978" y="278" width="16" height="16" rx="4" data-date="2026-10-29" data-tokens="107808093" data-level="2">
-    <title>2026-10-29: 108M tokens</title>
+  <rect class="heatmap-level-2" x="978" y="278" width="16" height="16" rx="4" data-date="2026-10-29" data-tokens="108675270" data-level="2">
+    <title>2026-10-29: 109M tokens</title>
   </rect>
   <rect class="heatmap-level-2" x="978" y="298" width="16" height="16" rx="4" data-date="2026-10-30" data-tokens="89694086" data-level="2">
     <title>2026-10-30: 89.7M tokens</title>
@@ -1049,7 +1049,7 @@
   <rect class="heatmap-level-3" x="978" y="318" width="16" height="16" rx="4" data-date="2026-10-31" data-tokens="199061773" data-level="3">
     <title>2026-10-31: 199M tokens</title>
   </rect>
-  <rect class="heatmap-level-3" x="978" y="338" width="16" height="16" rx="4" data-date="2026-11-01" data-tokens="145089297" data-level="3">
+  <rect class="heatmap-level-2" x="978" y="338" width="16" height="16" rx="4" data-date="2026-11-01" data-tokens="145089297" data-level="2">
     <title>2026-11-01: 145M tokens</title>
   </rect>
   <rect class="heatmap-level-1" x="998" y="218" width="16" height="16" rx="4" data-date="2026-11-02" data-tokens="44960576" data-level="1">
@@ -1100,14 +1100,14 @@
   <rect class="heatmap-level-0" x="1038" y="238" width="16" height="16" rx="4" data-date="2026-11-17" data-tokens="0" data-level="0">
     <title>2026-11-17: 0 tokens</title>
   </rect>
-  <rect class="heatmap-level-1" x="1038" y="258" width="16" height="16" rx="4" data-date="2026-11-18" data-tokens="46134161" data-level="1">
-    <title>2026-11-18: 46.1M tokens</title>
+  <rect class="heatmap-level-3" x="1038" y="258" width="16" height="16" rx="4" data-date="2026-11-18" data-tokens="225898632" data-level="3">
+    <title>2026-11-18: 226M tokens</title>
   </rect>
-  <rect class="heatmap-level-2" x="1038" y="278" width="16" height="16" rx="4" data-date="2026-11-19" data-tokens="71726157" data-level="2">
-    <title>2026-11-19: 71.7M tokens</title>
+  <rect class="heatmap-level-4" x="1038" y="278" width="16" height="16" rx="4" data-date="2026-11-19" data-tokens="265126678" data-level="4">
+    <title>2026-11-19: 265M tokens</title>
   </rect>
-  <rect class="heatmap-level-2" x="1038" y="298" width="16" height="16" rx="4" data-date="2026-11-20" data-tokens="76162543" data-level="2">
-    <title>2026-11-20: 76.2M tokens</title>
+  <rect class="heatmap-level-2" x="1038" y="298" width="16" height="16" rx="4" data-date="2026-11-20" data-tokens="94532290" data-level="2">
+    <title>2026-11-20: 94.5M tokens</title>
   </rect>
   <rect class="heatmap-level-2" x="1038" y="318" width="16" height="16" rx="4" data-date="2026-11-21" data-tokens="99467512" data-level="2">
     <title>2026-11-21: 99.5M tokens</title>
@@ -1142,7 +1142,7 @@
   <rect class="heatmap-level-3" x="1078" y="238" width="16" height="16" rx="4" data-date="2026-12-01" data-tokens="250030489" data-level="3">
     <title>2026-12-01: 250M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="1078" y="258" width="16" height="16" rx="4" data-date="2026-12-02" data-tokens="251277357" data-level="4">
+  <rect class="heatmap-level-3" x="1078" y="258" width="16" height="16" rx="4" data-date="2026-12-02" data-tokens="251277357" data-level="3">
     <title>2026-12-02: 251M tokens</title>
   </rect>
   <rect class="heatmap-level-1" x="1078" y="278" width="16" height="16" rx="4" data-date="2026-12-03" data-tokens="48655970" data-level="1">
@@ -1157,11 +1157,14 @@
   <rect class="heatmap-level-2" x="1078" y="338" width="16" height="16" rx="4" data-date="2026-12-06" data-tokens="137101514" data-level="2">
     <title>2026-12-06: 137M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="1098" y="218" width="16" height="16" rx="4" data-date="2026-12-07" data-tokens="735959060" data-level="4">
-    <title>2026-12-07: 736M tokens</title>
+  <rect class="heatmap-level-4" x="1098" y="218" width="16" height="16" rx="4" data-date="2026-12-07" data-tokens="757754710" data-level="4">
+    <title>2026-12-07: 758M tokens</title>
   </rect>
-  <rect class="heatmap-level-4" x="1098" y="238" width="16" height="16" rx="4" data-date="2026-12-08" data-tokens="561424406" data-level="4">
-    <title>2026-12-08: 561M tokens</title>
+  <rect class="heatmap-level-4" x="1098" y="238" width="16" height="16" rx="4" data-date="2026-12-08" data-tokens="572449406" data-level="4">
+    <title>2026-12-08: 572M tokens</title>
+  </rect>
+  <rect class="heatmap-level-3" x="1098" y="258" width="16" height="16" rx="4" data-date="2026-12-09" data-tokens="180093444" data-level="3">
+    <title>2026-12-09: 180M tokens</title>
   </rect>
   <text class="dashboard-muted" x="58" y="385" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12">Less</text>
   <rect class="heatmap-level-0" x="92" y="373" width="16" height="16" rx="4"/>

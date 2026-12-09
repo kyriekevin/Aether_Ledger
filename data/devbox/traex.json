@@ -623,15 +623,64 @@
   "2026-11-18": {
     "costSource": "official",
     "models": {
+      "gpt-6-luna": {
+        "cacheCreationTokens": 398737,
+        "cacheReadTokens": 18674252,
+        "inputTokens": 510,
+        "outputTokens": 84882,
+        "totalTokens": 19158381
+      },
       "gpt-6.1-sol": {
-        "cacheCreationTokens": 424093,
-        "cacheReadTokens": 2298419,
-        "inputTokens": 129,
-        "outputTokens": 24733,
-        "totalTokens": 2747374
+        "cacheCreationTokens": 4796705,
+        "cacheReadTokens": 158229800,
+        "inputTokens": 25491,
+        "outputTokens": 301468,
+        "totalTokens": 163353464
       }
     },
-    "totalCost": 1.5376623999999999,
-    "totalTokens": 2747374
+    "totalCost": 31.159481145,
+    "totalTokens": 182511845
+  },
+  "2026-11-19": {
+    "costSource": "official",
+    "models": {
+      "gpt-6.1-sol": {
+        "cacheCreationTokens": 2068393,
+        "cacheReadTokens": 191080106,
+        "inputTokens": 23027,
+        "outputTokens": 228995,
+        "totalTokens": 193400521
+      }
+    },
+    "totalCost": 26.6149971,
+    "totalTokens": 193400521
+  },
+  "2026-11-20": {
+    "costSource": "official",
+    "models": {
+      "gpt-6.1-sol": {
+        "cacheCreationTokens": 1060098,
+        "cacheReadTokens": 17260749,
+        "inputTokens": 1874,
+        "outputTokens": 47026,
+        "totalTokens": 18369747
+      }
+    },
+    "totalCost": 4.850327900000001,
+    "totalTokens": 18369747
+  },
+  "2026-12-07": {
+    "costSource": "official",
+    "models": {
+      "gpt-6.1-sol": {
+        "cacheCreationTokens": 567835,
+        "cacheReadTokens": 21095683,
+        "inputTokens": 3795,
+        "outputTokens": 128337,
+        "totalTokens": 21795650
+      }
+    },
+    "totalCost": 4.820115800000001,
+    "totalTokens": 21795650
   }
 }
