@@ -257,7 +257,7 @@
     "totalTokens": 265857379
   },
   "2026-07-20": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -296,7 +296,7 @@
         }
       }
     },
-    "totalCost": 159.3328445,
+    "totalCost": 99.079474,
     "totalTokens": 127538111
   },
   "2026-07-21": {
@@ -400,7 +400,7 @@
     "totalTokens": 194345431
   },
   "2026-07-23": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -451,11 +451,11 @@
         }
       }
     },
-    "totalCost": 518.9129995,
+    "totalCost": 310.412738,
     "totalTokens": 464419124
   },
   "2026-07-24": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -500,7 +500,7 @@
         }
       }
     },
-    "totalCost": 163.5400405,
+    "totalCost": 101.667001,
     "totalTokens": 135492988
   },
   "2026-07-25": {
@@ -921,7 +921,7 @@
         }
       }
     },
-    "totalCost": 184.473121,
+    "totalCost": 86.299593,
     "totalTokens": 157855335
   },
   "2026-08-03": {
@@ -1147,7 +1147,7 @@
         }
       }
     },
-    "totalCost": 306.79483500000003,
+    "totalCost": 203.43849,
     "totalTokens": 453951622
   },
   "2026-08-10": {
@@ -1272,7 +1272,7 @@
     "totalTokens": 333674159
   },
   "2026-08-15": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1321,7 +1321,7 @@
         }
       }
     },
-    "totalCost": 253.07830844,
+    "totalCost": 121.08436956,
     "totalTokens": 212956684
   },
   "2026-08-16": {
@@ -1381,7 +1381,7 @@
     "totalTokens": 346902295
   },
   "2026-08-17": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1426,7 +1426,7 @@
         }
       }
     },
-    "totalCost": 222.3032376,
+    "totalCost": 194.65156516,
     "totalTokens": 360617913
   },
   "2026-08-18": {
@@ -1694,7 +1694,7 @@
     "totalTokens": 22989008
   },
   "2026-10-15": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
       "gpt-5.5": {
         "cacheCreationTokens": 0,
@@ -1711,7 +1711,7 @@
         "totalTokens": 27196607
       }
     },
-    "totalCost": 57.7228506,
+    "totalCost": 42.678608800000006,
     "totalTokens": 33484003
   },
   "2026-10-16": {

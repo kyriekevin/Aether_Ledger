@@ -116,10 +116,10 @@
       },
       "gemini-4-hydrogen": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 101892988,
-        "inputTokens": 7814301,
-        "outputTokens": 278911,
-        "totalTokens": 109986200
+        "cacheReadTokens": 102721541,
+        "inputTokens": 8001283,
+        "outputTokens": 281453,
+        "totalTokens": 111004277
       },
       "gemini-4-hydrogen-tiered": {
         "cacheCreationTokens": 0,
@@ -137,6 +137,20 @@
       }
     },
     "totalCost": 49.60651655,
-    "totalTokens": 176989245
+    "totalTokens": 178007322
+  },
+  "2026-12-11": {
+    "costSource": "official",
+    "models": {
+      "gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 304698,
+        "inputTokens": 110294,
+        "outputTokens": 1965,
+        "totalTokens": 416957
+      }
+    },
+    "totalCost": 0.20303085,
+    "totalTokens": 418750
   }
 }
