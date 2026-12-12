@@ -93,6 +93,14 @@ jobs:
             # recoverable: the day branches are deleted immediately after.
             # Failing leaves main untouched and the day branches intact for the
             # next scheduled pass.
+            #
+            # The suite must run here, not only in the first step: that step
+            # checks the main the job started from, so a day branch carrying an
+            # unpublished-store invariant violation passes it and would poison
+            # main, failing every later run at step one. The invariant checks
+            # (duplicate model rows, schema) are exactly what this gate exists
+            # for.
+            uv run python -m unittest discover -s tests -v
             uv run --script scripts/audit_public.py
             uv run --script scripts/render_dashboard.py --check
             uv run --script scripts/audit_public.py --history "origin/main..HEAD"

@@ -122,6 +122,28 @@ class DailyBranchTests(unittest.TestCase):
         self.assertLess(merge, audit)
         self.assertLess(audit, commit)
 
+    def test_rollover_runs_store_invariants_before_advancing_main(self) -> None:
+        """A bad day branch must fail the job, not be published and break main.
+
+        The first validation step reads the main the job started from, so it
+        cannot see a day branch's stores. Only a run after the squash proves
+        them publishable; without it duplicate model rows reached main and every
+        later run failed at step one, stopping rollover for good.
+        """
+        workflow = (
+            Path(__file__).resolve().parents[1]
+            / ".github"
+            / "workflows"
+            / "daily-rollover.yml"
+        ).read_text()
+        commit = workflow.index('git commit -m "chore(data): finalize $day snapshot"')
+        suite = workflow.index(
+            "uv run python -m unittest discover -s tests", commit
+        )
+        main = workflow.index("git push origin HEAD:main")
+        self.assertLess(commit, suite)
+        self.assertLess(suite, main)
+
     def test_rollover_publishes_required_check_before_advancing_main(self) -> None:
         workflow = (
             Path(__file__).resolve().parents[1]

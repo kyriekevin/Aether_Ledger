@@ -9,8 +9,8 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
+import pricing
 import usage_schema
-
 
 
 def _canonical_model_totals(models: dict) -> dict[str, dict]:
@@ -43,6 +43,42 @@ def _signature(model: dict) -> tuple[int, ...] | None:
         "cacheCreationTokens", "totalTokens",
     ))
     return values if any(values) else None
+
+
+def _fold_duplicate_models(
+    models: dict[str, dict], day: date
+) -> tuple[dict[str, dict], int]:
+    """Collapse rows that recount one call under another model name.
+
+    A routed alias and the true model name can both reach a breakdown with
+    identical token components. Those are the same calls, so keeping both counts
+    every token twice. This keeps one label per signature: the one the official
+    table prices higher, which is the reading the earlier manual cleanup used,
+    and falls back to the first stored label when the prices tie or are unknown.
+    Returns the folded breakdown and the tokens the dropped rows contributed.
+    """
+    folded: dict[str, dict] = {}
+    by_signature: dict[tuple[int, ...], str] = {}
+    dropped = 0
+    pricing_table: dict | None = None
+    for name, row in models.items():
+        signature = _signature(row)
+        kept = by_signature.get(signature) if signature is not None else None
+        if kept is None:
+            if signature is not None:
+                by_signature[signature] = name
+            folded[name] = row
+            continue
+        dropped += row["totalTokens"]
+        if pricing_table is None:
+            pricing_table = pricing.load_pricing()
+        if pricing.standard_cost(name, day, row, pricing_table) > pricing.standard_cost(
+            kept, day, folded[kept], pricing_table
+        ):
+            by_signature[signature] = name
+            del folded[kept]
+            folded[name] = row
+    return folded, dropped
 
 
 def _merge_routing(prev: dict, current: dict, *, replace: bool) -> dict:
@@ -134,6 +170,18 @@ def merge_with_cumulative(
     if store_path.exists():
         store = json.loads(store_path.read_text())
     for entry in daily:
+        entry = dict(entry)
+        if entry.get("models"):
+            # Fold an alias pair inside the observation itself first: the fetch
+            # counted those calls once per name, so its row total carries them
+            # twice too. Correcting it here keeps every later comparison honest.
+            models = _canonical_model_totals(entry["models"])
+            before = sum(row["totalTokens"] for row in models.values())
+            entry["models"], dropped = _fold_duplicate_models(
+                models, date.fromisoformat(entry["date"])
+            )
+            if dropped and entry["totalTokens"] == before:
+                entry["totalTokens"] -= dropped
         prev = store.get(entry["date"], {"totalTokens": 0, "totalCost": 0.0})
         # An entry that never observed tokens (the image-only stub built for a day
         # whose session ccusage has already rotated away) carries zeros that mean
@@ -227,6 +275,18 @@ def merge_with_cumulative(
                 prev.get("quota", {}), entry.get("quota", {}),
                 replace=reconciling,
             )
+        if merged.get("models"):
+            # Fold alias rows before the sum below uses them. A store written
+            # before the alias skip existed can still carry such a pair, and it
+            # would otherwise survive every later merge and re-publish itself.
+            before = sum(model["totalTokens"] for model in merged["models"].values())
+            merged["models"], dropped = _fold_duplicate_models(
+                merged["models"], date.fromisoformat(entry["date"])
+            )
+            if dropped and merged["totalTokens"] == before:
+                # The row total was exactly this breakdown's sum, so the folded
+                # rows were counted in it as well; drop them there too.
+                merged["totalTokens"] -= dropped
         if not reconciling and merged.get("models"):
             # Historical stores may lack some model detail, so the breakdown can
             # remain smaller than the row total. It must never exceed that total:

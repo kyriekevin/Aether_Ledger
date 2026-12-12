@@ -217,12 +217,21 @@ Normal cumulative merging protects stored observations against missing or rotate
 model components, source separation, price provenance, and reconciliation behavior when changing
 collectors. Never hand-edit generated stores.
 
+A day that carries the same call under two model names (a routed alias and the true name) is
+folded on its next merge: one row survives, whichever the official table prices higher, and the
+duplicate tokens are subtracted from the day total when that total was exactly the breakdown sum.
+This also cleans a store written before the alias skip existed, so a stale writer copy cannot
+republish the pair.
+
 ## Branches and verification
 
 High-frequency commits go to `usage/YYYY-MM-DD`, using Asia/Shanghai dates. The daily workflow
 squash-merges completed days, regenerates `assets/token-activity.svg`, validates and pushes `main`,
 then deletes completed branches and creates today's branch. Preserve this ordering: a failed
 publication must leave recoverable source branches. Writers can request missed-rollover recovery.
+After the squash and before pushing `main`, the workflow runs the test suite against the merged
+tree; the first validation step only sees the `main` the job started from, so this is what stops a
+bad day branch from being published and breaking every later run.
 
 Human changes go through pull requests with Conventional Commit subjects and no-reply commit
 emails. Run `make verify` before handoff: tests, public-data audit, heatmap freshness, Python
