@@ -547,6 +547,64 @@ class MergeWithCumulativeTests(unittest.TestCase):
         self.assertEqual(bucket["reasoningOutputTokens"], 600)
 
 
+class DuplicateAliasRowTests(unittest.TestCase):
+    """Rows that repeat one call under two names must collapse to one count."""
+
+    row = {
+        "inputTokens": 70, "outputTokens": 10, "cacheReadTokens": 20,
+        "cacheCreationTokens": 0, "totalTokens": 100,
+    }
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.store = Path(self._tmp.name) / "codex.json"
+
+    def read_day(self) -> dict:
+        return json.loads(self.store.read_text())["2026-07-20"]
+
+    def test_a_pair_already_stored_is_folded_on_the_next_merge(self) -> None:
+        # A store written before the alias skip existed, from a sync that counted
+        # one call under both the routed alias and the true model name.
+        self.store.write_text(json.dumps({"2026-07-20": {
+            "totalTokens": 200, "totalCost": 1.0, "costSource": "unpriced",
+            "models": {"gpt-5.4": self.row, "gpt-5.5": self.row},
+        }}))
+        usage_store.merge_with_cumulative(
+            [{"date": "2026-07-20", "totalTokens": 200, "totalCost": 1.0,
+              "costSource": "unpriced",
+              "models": {"gpt-5.4": self.row, "gpt-5.5": self.row}}],
+            self.store,
+        )
+        day = self.read_day()
+        self.assertEqual(list(day["models"]), ["gpt-5.5"])
+        self.assertEqual(day["totalTokens"], 100)
+
+    def test_an_observation_reporting_both_names_counts_them_once(self) -> None:
+        usage_store.merge_with_cumulative(
+            [{"date": "2026-07-20", "totalTokens": 200, "totalCost": 1.0,
+              "costSource": "unpriced",
+              "models": {"gpt-5.4": self.row, "gpt-5.5": self.row}}],
+            self.store,
+        )
+        day = self.read_day()
+        self.assertEqual(list(day["models"]), ["gpt-5.5"])
+        self.assertEqual(day["totalTokens"], 100)
+
+    def test_a_stale_day_without_a_fresh_breakdown_is_folded_too(self) -> None:
+        self.store.write_text(json.dumps({"2026-07-20": {
+            "totalTokens": 200, "totalCost": 1.0, "costSource": "unpriced",
+            "models": {"gpt-5.4": self.row, "gpt-5.5": self.row},
+        }}))
+        usage_store.merge_with_cumulative(
+            [{"date": "2026-07-20", "totalTokens": 0, "totalCost": 0.0}],
+            self.store,
+        )
+        day = self.read_day()
+        self.assertEqual(list(day["models"]), ["gpt-5.5"])
+        self.assertEqual(day["totalTokens"], 100)
+
+
 class RoutingTelemetryTests(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
