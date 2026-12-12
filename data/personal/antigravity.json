@@ -95,13 +95,48 @@
       },
       "gemini-pro-orchestrator-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 746854,
-        "inputTokens": 129242,
-        "outputTokens": 10587,
-        "totalTokens": 886683
+        "cacheReadTokens": 4188378,
+        "inputTokens": 247472,
+        "outputTokens": 24631,
+        "totalTokens": 4460481
       }
     },
     "totalCost": 0.0154125,
-    "totalTokens": 906714
+    "totalTokens": 4506219
+  },
+  "2026-12-10": {
+    "costSource": "unpriced",
+    "models": {
+      "gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 3304158,
+        "inputTokens": 606788,
+        "outputTokens": 18425,
+        "totalTokens": 3929371
+      },
+      "gemini-flash-worker-agy": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 48231506,
+        "inputTokens": 5426966,
+        "outputTokens": 141764,
+        "totalTokens": 53800236
+      },
+      "gemini-pro-orchestrator": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 423502,
+        "inputTokens": 557280,
+        "outputTokens": 3315,
+        "totalTokens": 984097
+      },
+      "gemini-pro-orchestrator-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 44683704,
+        "inputTokens": 3175662,
+        "outputTokens": 202358,
+        "totalTokens": 48061724
+      }
+    },
+    "totalCost": 0.77194635,
+    "totalTokens": 106775428
   }
 }
