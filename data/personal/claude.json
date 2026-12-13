@@ -186,13 +186,27 @@
     "models": {
       "deepseek-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 41239936,
-        "inputTokens": 638336,
-        "outputTokens": 294698,
-        "totalTokens": 42172970
+        "cacheReadTokens": 47816960,
+        "inputTokens": 728096,
+        "outputTokens": 353163,
+        "totalTokens": 48898219
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 42172970
+    "totalTokens": 48898219
+  },
+  "2026-12-13": {
+    "costSource": "unpriced",
+    "models": {
+      "deepseek-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 42800512,
+        "inputTokens": 418444,
+        "outputTokens": 262411,
+        "totalTokens": 43481367
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 43481367
   }
 }

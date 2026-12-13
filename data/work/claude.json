@@ -1777,5 +1777,33 @@
     },
     "totalCost": 2.5890501,
     "totalTokens": 7590642
+  },
+  "2026-12-13": {
+    "costSource": "unpriced",
+    "models": {
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 432803,
+        "inputTokens": 100283,
+        "outputTokens": 1701,
+        "totalTokens": 534787
+      },
+      "group/deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 61312,
+        "inputTokens": 35308,
+        "outputTokens": 8592,
+        "totalTokens": 105212
+      },
+      "llmbox/ttadk/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 51822438,
+        "inputTokens": 4002777,
+        "outputTokens": 405478,
+        "totalTokens": 56230693
+      }
+    },
+    "totalCost": 0.39128445,
+    "totalTokens": 56870692
   }
 }
