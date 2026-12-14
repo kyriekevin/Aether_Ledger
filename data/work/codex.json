@@ -6165,5 +6165,26 @@
     },
     "totalCost": 0.0,
     "totalTokens": 10137585
+  },
+  "2026-12-14": {
+    "costSource": "unpriced",
+    "models": {
+      "gpt-5.6-luna": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 258499,
+        "inputTokens": 49259,
+        "outputTokens": 1141,
+        "totalTokens": 308899
+      },
+      "group/deepseek-v4.1-flash": {
+        "cacheCreationTokens": 4410496,
+        "cacheReadTokens": 78144512,
+        "inputTokens": 555496,
+        "outputTokens": 556032,
+        "totalTokens": 83666536
+      }
+    },
+    "totalCost": 0.016390980000000003,
+    "totalTokens": 83975435
   }
 }

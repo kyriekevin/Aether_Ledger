@@ -2380,5 +2380,19 @@
     },
     "totalCost": 7.148644880000001,
     "totalTokens": 48716160
+  },
+  "2026-12-14": {
+    "costSource": "official",
+    "models": {
+      "gpt-6.2-sol": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 869739,
+        "inputTokens": 168474,
+        "outputTokens": 11988,
+        "totalTokens": 1050201
+      }
+    },
+    "totalCost": 0.5438019000000001,
+    "totalTokens": 1050201
   }
 }
