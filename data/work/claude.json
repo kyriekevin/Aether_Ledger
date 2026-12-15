@@ -1811,10 +1811,10 @@
     "models": {
       "group/deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 267953536,
-        "inputTokens": 1556172,
-        "outputTokens": 351773,
-        "totalTokens": 269861481
+        "cacheReadTokens": 287037952,
+        "inputTokens": 1558529,
+        "outputTokens": 365874,
+        "totalTokens": 288962355
       },
       "llmbox/ttadk/gemini-4-neon": {
         "cacheCreationTokens": 0,
@@ -1825,6 +1825,34 @@
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 397513927
+    "totalTokens": 416614801
+  },
+  "2026-12-15": {
+    "costSource": "unpriced",
+    "models": {
+      "group/deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 22378752,
+        "inputTokens": 123242,
+        "outputTokens": 70117,
+        "totalTokens": 22572111
+      },
+      "llmbox/ttadk/gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 846900,
+        "inputTokens": 173760,
+        "outputTokens": 6671,
+        "totalTokens": 1027331
+      },
+      "llmbox/ttadk/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 111760311,
+        "inputTokens": 7793547,
+        "outputTokens": 672160,
+        "totalTokens": 120226018
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 143825460
   }
 }

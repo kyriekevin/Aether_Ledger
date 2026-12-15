@@ -6171,20 +6171,55 @@
     "models": {
       "gpt-5.6-luna": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 258499,
-        "inputTokens": 49259,
-        "outputTokens": 1141,
-        "totalTokens": 308899
+        "cacheReadTokens": 302258,
+        "inputTokens": 73836,
+        "outputTokens": 1736,
+        "totalTokens": 377830
       },
       "group/deepseek-v4.1-flash": {
-        "cacheCreationTokens": 4410496,
-        "cacheReadTokens": 78144512,
-        "inputTokens": 555496,
-        "outputTokens": 556032,
-        "totalTokens": 83666536
+        "cacheCreationTokens": 4750208,
+        "cacheReadTokens": 89154688,
+        "inputTokens": 714057,
+        "outputTokens": 660955,
+        "totalTokens": 95279908
       }
     },
-    "totalCost": 0.016390980000000003,
-    "totalTokens": 83975435
+    "totalCost": 0.022895560000000002,
+    "totalTokens": 95657738
+  },
+  "2026-12-15": {
+    "costSource": "unpriced",
+    "models": {
+      "gpt-5.6-luna": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 1316755,
+        "inputTokens": 192164,
+        "outputTokens": 4035,
+        "totalTokens": 1512954
+      },
+      "gpt-6.3-astra": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 21241503,
+        "inputTokens": 522056,
+        "outputTokens": 105521,
+        "totalTokens": 21869080
+      },
+      "group/deepseek-v4.1-flash": {
+        "cacheCreationTokens": 101888,
+        "cacheReadTokens": 63100288,
+        "inputTokens": 1305628,
+        "outputTokens": 581766,
+        "totalTokens": 65089570
+      },
+      "llmbox/ttadk/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 4294804,
+        "inputTokens": 1206757,
+        "outputTokens": 90487,
+        "totalTokens": 5592048
+      }
+    },
+    "totalCost": 0.0696099,
+    "totalTokens": 94063652
   }
 }
