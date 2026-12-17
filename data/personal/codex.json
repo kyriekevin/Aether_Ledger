@@ -2422,5 +2422,19 @@
     },
     "totalCost": 0.0,
     "totalTokens": 308901
+  },
+  "2026-12-17": {
+    "costSource": "unpriced",
+    "models": {
+      "gpt-6.3-astra": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 430826,
+        "inputTokens": 57230,
+        "outputTokens": 7081,
+        "totalTokens": 495137
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 495137
   }
 }
