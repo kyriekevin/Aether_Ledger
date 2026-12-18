@@ -1889,5 +1889,26 @@
     },
     "totalCost": 0.0,
     "totalTokens": 102660769
+  },
+  "2026-12-18": {
+    "costSource": "unpriced",
+    "models": {
+      "group/deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 42402944,
+        "inputTokens": 1005134,
+        "outputTokens": 218800,
+        "totalTokens": 43626878
+      },
+      "llmbox/ttadk/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 30317365,
+        "inputTokens": 1139069,
+        "outputTokens": 216899,
+        "totalTokens": 31673333
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 75300211
   }
 }
