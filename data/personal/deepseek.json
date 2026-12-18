@@ -228,13 +228,27 @@
     "models": {
       "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 1529600,
-        "inputTokens": 1585969,
-        "outputTokens": 1029749,
-        "totalTokens": 4145318
+        "cacheReadTokens": 1532416,
+        "inputTokens": 1587842,
+        "outputTokens": 1031033,
+        "totalTokens": 4151291
       }
     },
-    "totalCost": 1.7206671,
-    "totalTokens": 4145318
+    "totalCost": 1.7227866959999998,
+    "totalTokens": 4151291
+  },
+  "2026-12-19": {
+    "costSource": "official",
+    "models": {
+      "deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 17536,
+        "inputTokens": 67972,
+        "outputTokens": 20986,
+        "totalTokens": 106494
+      }
+    },
+    "totalCost": 0.045680016000000004,
+    "totalTokens": 106494
   }
 }
