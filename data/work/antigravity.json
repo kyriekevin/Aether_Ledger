@@ -165,17 +165,17 @@
       },
       "gemini-4-carbon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 13984827,
-        "inputTokens": 1404655,
-        "outputTokens": 32611,
-        "totalTokens": 15422093
+        "cacheReadTokens": 16265896,
+        "inputTokens": 1553240,
+        "outputTokens": 41203,
+        "totalTokens": 17860339
       },
       "gemini-4-helium": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 65426095,
-        "inputTokens": 8095848,
-        "outputTokens": 351437,
-        "totalTokens": 73873380
+        "cacheReadTokens": 67003289,
+        "inputTokens": 8613374,
+        "outputTokens": 371706,
+        "totalTokens": 75988369
       },
       "gemini-4-neon": {
         "cacheCreationTokens": 0,
@@ -185,7 +185,7 @@
         "totalTokens": 3219228
       }
     },
-    "totalCost": 11.751635700000001,
-    "totalTokens": 101654874
+    "totalCost": 12.9740295,
+    "totalTokens": 106222601
   }
 }
