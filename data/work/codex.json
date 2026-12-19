@@ -6235,5 +6235,26 @@
     },
     "totalCost": 0.0,
     "totalTokens": 46856
+  },
+  "2026-12-19": {
+    "costSource": "unpriced",
+    "models": {
+      "gpt-5.6-luna": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 139762,
+        "inputTokens": 89152,
+        "outputTokens": 1414,
+        "totalTokens": 230328
+      },
+      "gpt-6.3-astra": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 3148538,
+        "inputTokens": 131853,
+        "outputTokens": 10134,
+        "totalTokens": 3290525
+      }
+    },
+    "totalCost": 0.022322440000000002,
+    "totalTokens": 3520853
   }
 }
