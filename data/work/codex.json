@@ -6247,11 +6247,11 @@
         "totalTokens": 460643
       },
       "gpt-6.2-sol": {
-        "cacheCreationTokens": 668043,
-        "cacheReadTokens": 17002575,
-        "inputTokens": 621,
-        "outputTokens": 43267,
-        "totalTokens": 17714506
+        "cacheCreationTokens": 898045,
+        "cacheReadTokens": 19988201,
+        "inputTokens": 763,
+        "outputTokens": 59033,
+        "totalTokens": 20946042
       },
       "gpt-6.3-astra": {
         "cacheCreationTokens": 0,
@@ -6268,7 +6268,7 @@
         "totalTokens": 48473833
       }
     },
-    "totalCost": 3.84693338,
-    "totalTokens": 74553561
+    "totalCost": 4.87844498,
+    "totalTokens": 77785097
   }
 }
