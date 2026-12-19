@@ -6255,13 +6255,13 @@
       },
       "llmbox/ttadk/gemini-4-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 12757592,
-        "inputTokens": 1201440,
-        "outputTokens": 226770,
-        "totalTokens": 14185802
+        "cacheReadTokens": 34292622,
+        "inputTokens": 2314241,
+        "outputTokens": 476838,
+        "totalTokens": 37083701
       }
     },
     "totalCost": 0.04265638000000001,
-    "totalTokens": 22551024
+    "totalTokens": 45448923
   }
 }
