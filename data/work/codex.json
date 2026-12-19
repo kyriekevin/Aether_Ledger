@@ -6235,5 +6235,40 @@
     },
     "totalCost": 0.0,
     "totalTokens": 46856
+  },
+  "2026-12-19": {
+    "costSource": "unpriced",
+    "models": {
+      "gpt-5.6-luna": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 287079,
+        "inputTokens": 171362,
+        "outputTokens": 2202,
+        "totalTokens": 460643
+      },
+      "gpt-6.2-sol": {
+        "cacheCreationTokens": 902459,
+        "cacheReadTokens": 20384798,
+        "inputTokens": 788,
+        "outputTokens": 60933,
+        "totalTokens": 21348978
+      },
+      "gpt-6.3-astra": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 7534399,
+        "inputTokens": 318448,
+        "outputTokens": 51732,
+        "totalTokens": 7904579
+      },
+      "llmbox/ttadk/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 45098837,
+        "inputTokens": 2818069,
+        "outputTokens": 556927,
+        "totalTokens": 48473833
+      }
+    },
+    "totalCost": 4.9481896800000005,
+    "totalTokens": 78188033
   }
 }
