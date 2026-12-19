@@ -165,10 +165,10 @@
       },
       "gemini-4-carbon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 3615845,
-        "inputTokens": 883743,
-        "outputTokens": 6872,
-        "totalTokens": 4506460
+        "cacheReadTokens": 11916721,
+        "inputTokens": 1170753,
+        "outputTokens": 20514,
+        "totalTokens": 13107988
       },
       "gemini-4-helium": {
         "cacheCreationTokens": 0,
@@ -185,7 +185,7 @@
         "totalTokens": 3219228
       }
     },
-    "totalCost": 7.0794113,
-    "totalTokens": 76945769
+    "totalCost": 10.1604665,
+    "totalTokens": 85564363
   }
 }
