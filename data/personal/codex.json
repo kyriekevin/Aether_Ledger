@@ -2442,13 +2442,13 @@
     "models": {
       "gpt-6.3-astra": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 2527221,
-        "inputTokens": 378436,
-        "outputTokens": 13843,
-        "totalTokens": 2919500
+        "cacheReadTokens": 5458979,
+        "inputTokens": 711341,
+        "outputTokens": 26125,
+        "totalTokens": 6196445
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 2919500
+    "totalTokens": 6196445
   }
 }
