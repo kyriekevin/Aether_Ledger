@@ -6241,20 +6241,27 @@
     "models": {
       "gpt-5.6-luna": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 139762,
-        "inputTokens": 89152,
-        "outputTokens": 1414,
-        "totalTokens": 230328
+        "cacheReadTokens": 287079,
+        "inputTokens": 171362,
+        "outputTokens": 2202,
+        "totalTokens": 460643
       },
       "gpt-6.3-astra": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 3148538,
-        "inputTokens": 131853,
-        "outputTokens": 10134,
-        "totalTokens": 3290525
+        "cacheReadTokens": 7534399,
+        "inputTokens": 318448,
+        "outputTokens": 51732,
+        "totalTokens": 7904579
+      },
+      "llmbox/ttadk/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 2474046,
+        "inputTokens": 276209,
+        "outputTokens": 34653,
+        "totalTokens": 2784908
       }
     },
-    "totalCost": 0.022322440000000002,
-    "totalTokens": 3520853
+    "totalCost": 0.04265638000000001,
+    "totalTokens": 11150130
   }
 }
