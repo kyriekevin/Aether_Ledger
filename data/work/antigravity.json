@@ -158,20 +158,20 @@
     "models": {
       "claude-opus-5-5-medium": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 474356,
-        "inputTokens": 72868,
-        "outputTokens": 12249,
-        "totalTokens": 559473
+        "cacheReadTokens": 1463046,
+        "inputTokens": 255600,
+        "outputTokens": 20381,
+        "totalTokens": 1739027
       },
       "gemini-4-helium": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 656288,
-        "inputTokens": 82519,
-        "outputTokens": 2199,
-        "totalTokens": 741006
+        "cacheReadTokens": 1865329,
+        "inputTokens": 204567,
+        "outputTokens": 5784,
+        "totalTokens": 2075680
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 1301897
+    "totalTokens": 3818823
   }
 }
