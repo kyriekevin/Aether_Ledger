@@ -242,13 +242,13 @@
     "models": {
       "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 910715,
-        "inputTokens": 581240,
-        "outputTokens": 346007,
-        "totalTokens": 1837962
+        "cacheReadTokens": 920059,
+        "inputTokens": 586719,
+        "outputTokens": 348788,
+        "totalTokens": 1855566
       }
     },
-    "totalCost": 0.5950446899999999,
-    "totalTokens": 1837962
+    "totalCost": 0.600081654,
+    "totalTokens": 1855566
   }
 }
