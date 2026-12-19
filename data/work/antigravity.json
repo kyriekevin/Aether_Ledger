@@ -152,5 +152,26 @@
     },
     "totalCost": 0.20303085,
     "totalTokens": 418750
+  },
+  "2026-12-19": {
+    "costSource": "unpriced",
+    "models": {
+      "claude-opus-5-5-medium": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 474356,
+        "inputTokens": 72868,
+        "outputTokens": 12249,
+        "totalTokens": 559473
+      },
+      "gemini-4-helium": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 656288,
+        "inputTokens": 82519,
+        "outputTokens": 2199,
+        "totalTokens": 741006
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 1301897
   }
 }
