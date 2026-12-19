@@ -347,17 +347,17 @@
     "models": {
       "gemini-flash-worker-agy": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 3061717,
-        "inputTokens": 2210562,
-        "outputTokens": 11814,
-        "totalTokens": 5284093
+        "cacheReadTokens": 5055142,
+        "inputTokens": 2582339,
+        "outputTokens": 23665,
+        "totalTokens": 7661146
       },
       "gemini-pro-orchestrator-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 13436160,
-        "inputTokens": 1991713,
-        "outputTokens": 33720,
-        "totalTokens": 15461593
+        "cacheReadTokens": 14732053,
+        "inputTokens": 2038017,
+        "outputTokens": 44578,
+        "totalTokens": 16814648
       },
       "orchestrator (neon)": {
         "cacheCreationTokens": 0,
@@ -368,6 +368,6 @@
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 21157350
+    "totalTokens": 24887458
   }
 }
