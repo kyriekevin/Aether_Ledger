@@ -354,10 +354,10 @@
       },
       "gemini-pro-orchestrator-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 17873526,
-        "inputTokens": 2616631,
-        "outputTokens": 58442,
-        "totalTokens": 20548599
+        "cacheReadTokens": 19568481,
+        "inputTokens": 2847908,
+        "outputTokens": 62541,
+        "totalTokens": 22478930
       },
       "orchestrator (neon)": {
         "cacheCreationTokens": 0,
@@ -368,6 +368,6 @@
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 30525330
+    "totalTokens": 32455661
   }
 }
