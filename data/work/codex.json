@@ -6247,11 +6247,11 @@
         "totalTokens": 460643
       },
       "gpt-6.2-sol": {
-        "cacheCreationTokens": 902459,
-        "cacheReadTokens": 20384798,
-        "inputTokens": 788,
-        "outputTokens": 60933,
-        "totalTokens": 21348978
+        "cacheCreationTokens": 945307,
+        "cacheReadTokens": 20447848,
+        "inputTokens": 824,
+        "outputTokens": 61570,
+        "totalTokens": 21455549
       },
       "gpt-6.3-astra": {
         "cacheCreationTokens": 0,
@@ -6268,7 +6268,28 @@
         "totalTokens": 48473833
       }
     },
-    "totalCost": 4.9481896800000005,
-    "totalTokens": 78188033
+    "totalCost": 5.06805668,
+    "totalTokens": 78294604
+  },
+  "2026-12-20": {
+    "costSource": "unpriced",
+    "models": {
+      "gpt-6.2-sol": {
+        "cacheCreationTokens": 942440,
+        "cacheReadTokens": 15881230,
+        "inputTokens": 869,
+        "outputTokens": 71714,
+        "totalTokens": 16896253
+      },
+      "llmbox/ttadk/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 8956717,
+        "inputTokens": 652238,
+        "outputTokens": 118167,
+        "totalTokens": 9727122
+      }
+    },
+    "totalCost": 4.663101,
+    "totalTokens": 26623375
   }
 }

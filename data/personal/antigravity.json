@@ -369,5 +369,33 @@
     },
     "totalCost": 0.0,
     "totalTokens": 32455661
+  },
+  "2026-12-20": {
+    "costSource": "unpriced",
+    "models": {
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 10156,
+        "outputTokens": 2,
+        "totalTokens": 10158
+      },
+      "gemini-flash-worker-agy": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 7756389,
+        "inputTokens": 1487334,
+        "outputTokens": 45206,
+        "totalTokens": 9288929
+      },
+      "gemini-pro-orchestrator-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 8710039,
+        "inputTokens": 1864481,
+        "outputTokens": 52266,
+        "totalTokens": 10626786
+      }
+    },
+    "totalCost": 0.030498,
+    "totalTokens": 20039615
   }
 }
