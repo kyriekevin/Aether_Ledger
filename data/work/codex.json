@@ -6291,5 +6291,19 @@
     },
     "totalCost": 4.663101,
     "totalTokens": 26623375
+  },
+  "2026-12-21": {
+    "costSource": "unpriced",
+    "models": {
+      "llmbox/ttadk/gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 12740713,
+        "inputTokens": 1710335,
+        "outputTokens": 131877,
+        "totalTokens": 14582925
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 14582925
   }
 }
