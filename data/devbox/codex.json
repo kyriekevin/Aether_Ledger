@@ -1890,21 +1890,14 @@
     "totalTokens": 2130333
   },
   "2026-11-03": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "codex/gpt-5.6-sol": {
-        "cacheCreationTokens": 0,
-        "cacheReadTokens": 20992,
-        "inputTokens": 14695,
-        "outputTokens": 122,
-        "totalTokens": 35809
-      },
       "gpt-5.6-sol": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 431360,
-        "inputTokens": 54405,
-        "outputTokens": 5872,
-        "totalTokens": 491637
+        "cacheReadTokens": 452352,
+        "inputTokens": 69100,
+        "outputTokens": 5994,
+        "totalTokens": 527446
       },
       "gpt-6.1-sol": {
         "cacheCreationTokens": 231885,
@@ -1914,7 +1907,7 @@
         "totalTokens": 1380852
       }
     },
-    "totalCost": 1.9995241,
+    "totalCost": 2.0691409,
     "totalTokens": 1908298
   },
   "2026-11-09": {
