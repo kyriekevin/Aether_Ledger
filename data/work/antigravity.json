@@ -215,5 +215,19 @@
     },
     "totalCost": 15.4787821,
     "totalTokens": 122899150
+  },
+  "2026-12-23": {
+    "costSource": "official",
+    "models": {
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 16826,
+        "outputTokens": 2,
+        "totalTokens": 16828
+      }
+    },
+    "totalCost": 0.050508,
+    "totalTokens": 16851
   }
 }
