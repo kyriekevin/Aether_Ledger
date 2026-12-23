@@ -84,6 +84,39 @@ class DeepseekFetchTests(unittest.TestCase):
                           since=date(2026, 12, 3))
         self.assertEqual(rows, [])
 
+    def test_rotated_sibling_logs_are_included_in_totals(self) -> None:
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            (root / "manager.log.2").write_text(
+                line("2026/12/02 08:00:00", "launcher.deepseek", "deepseek-flash", inp=100, out=50, read=0),
+                encoding="utf-8",
+            )
+            (root / "manager.log.1").write_text(
+                line("2026/12/02 09:00:00", "launcher.deepseek", "deepseek-flash", inp=200, out=50, read=0),
+                encoding="utf-8",
+            )
+            log = root / "manager.log"
+            log.write_text(
+                line("2026/12/02 10:00:00", "launcher.deepseek", "deepseek-flash", inp=300, out=50, read=0),
+                encoding="utf-8",
+            )
+            # Non-numeric and non-ASCII digit siblings must be ignored.
+            (root / "manager.log.bak").write_text(
+                line("2026/12/02 11:00:00", "launcher.deepseek", "deepseek-flash", inp=9999, out=0, read=0),
+                encoding="utf-8",
+            )
+            (root / "manager.log.²").write_text(
+                line("2026/12/02 11:01:00", "launcher.deepseek", "deepseek-flash", inp=9999, out=0, read=0),
+                encoding="utf-8",
+            )
+            # A symlinked rotation pointing at the active log must not double-count.
+            (root / "manager.log.3").symlink_to(log)
+            with patch.object(usage_deepseek, "_day", side_effect=lambda s: date.fromisoformat(s[:10].replace("/", "-"))):
+                rows = usage_deepseek.fetch_daily_since(date(2026, 1, 1), log)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["totalTokens"], 750)
+        self.assertEqual(rows[0]["models"]["deepseek-v4.1-flash"]["inputTokens"], 600)
+
 
 if __name__ == "__main__":
     unittest.main()
