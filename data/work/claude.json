@@ -2000,13 +2000,13 @@
       },
       "gemini-4-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 41604686,
-        "inputTokens": 2953277,
-        "outputTokens": 351205,
-        "totalTokens": 44909168
+        "cacheReadTokens": 52952833,
+        "inputTokens": 3324658,
+        "outputTokens": 412838,
+        "totalTokens": 56690329
       }
     },
-    "totalCost": 20.377337303999997,
-    "totalTokens": 44984044
+    "totalCost": 24.118197354,
+    "totalTokens": 56765205
   }
 }
