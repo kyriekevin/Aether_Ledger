@@ -21,10 +21,6 @@ MANAGER_LOG = Path.home() / ".persona" / "managers" / "assistant" / "manager.log
 PROVIDER = "launcher.deepseek"
 TOKEN_FIELDS = ("inputTokens", "outputTokens", "cacheCreationTokens", "cacheReadTokens")
 
-# Persona names the model by its official API name; the price table keys it by
-# the versioned slug.
-MODEL_ALIASES = {"deepseek-flash": "deepseek-v4.1-flash"}
-
 _LINE = re.compile(
     r"^\S+ (?P<stamp>\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}) model_usage "
     r'.*? provider="(?P<provider>[^"]*)" model="(?P<model>[^"]*)" '
@@ -40,9 +36,37 @@ _PUBLIC_MODEL = re.compile(r"^deepseek-[a-z0-9][a-z0-9.\-]*$")
 
 
 def _model_name(raw: str) -> str:
-    lowered = raw.lower()
-    name = usage_schema._normalise_model(MODEL_ALIASES.get(lowered, lowered))
+    name = usage_schema._normalise_model(raw)
     return name if _PUBLIC_MODEL.match(name) else "unknown"
+
+
+def _log_segments(path: Path) -> list[Path]:
+    """Return rotated numeric siblings (oldest first) followed by *path* itself."""
+    rotated: list[tuple[int, Path]] = []
+    prefix = f"{path.name}."
+    if path.parent.is_dir():
+        for sibling in path.parent.iterdir():
+            if not sibling.is_file() or not sibling.name.startswith(prefix):
+                continue
+            suffix = sibling.name[len(prefix):]
+            if suffix.isascii() and suffix.isdigit():
+                rotated.append((int(suffix), sibling))
+    ordered = [item for _, item in sorted(rotated, reverse=True)]
+    if path.is_file():
+        ordered.append(path)
+    segments: list[Path] = []
+    seen_inodes: set[tuple[int, int]] = set()
+    for candidate in ordered:
+        try:
+            stat = candidate.stat()
+        except FileNotFoundError:
+            continue
+        inode = (stat.st_dev, stat.st_ino)
+        if inode in seen_inodes:
+            continue
+        seen_inodes.add(inode)
+        segments.append(candidate)
+    return segments
 
 
 def _day(stamp: str) -> date:
@@ -52,34 +76,41 @@ def _day(stamp: str) -> date:
 
 
 def fetch_daily_since(since: date, log: Path | None = None) -> list[dict]:
-    """Per-day DeepSeek usage reconstructed from the whole log.
+    """Per-day DeepSeek usage reconstructed from the log and any rotated siblings.
 
-    The log is re-read in full on every run, so a day's total is a pure function
-    of the log; the cumulative store keeps the larger value if the log is ever cut.
-    Calls whose usage Persona could not report carry no token counts and are skipped.
+    All segments are re-read in full on every run, so a day's total is a pure
+    function of the logs; the cumulative store keeps the larger value if older
+    rotations are deleted. Calls whose usage Persona could not report carry no
+    token counts and are skipped.
     """
     path = MANAGER_LOG if log is None else log
-    if not path.is_file():
+    segments = _log_segments(path)
+    if not segments:
         return []
     pricing = load_pricing()
     days: dict[date, dict[str, dict[str, int]]] = defaultdict(dict)
-    with path.open(encoding="utf-8", errors="replace") as handle:
-        for line in handle:
-            if "model_usage" not in line:
-                continue
-            match = _LINE.match(line)
-            if not match or match["provider"] != PROVIDER or match["reported"] != "true":
-                continue
-            day = _day(match["stamp"])
-            if day < since:
-                continue
-            bucket = days[day].setdefault(
-                _model_name(match["model"]), {name: 0 for name in TOKEN_FIELDS},
-            )
-            bucket["inputTokens"] += int(match["input"])
-            bucket["outputTokens"] += int(match["output"])
-            bucket["cacheReadTokens"] += int(match["read"])
-            bucket["cacheCreationTokens"] += int(match["write"])
+    for segment in segments:
+        try:
+            handle = segment.open(encoding="utf-8", errors="replace")
+        except FileNotFoundError:
+            continue
+        with handle:
+            for line in handle:
+                if "model_usage" not in line:
+                    continue
+                match = _LINE.match(line)
+                if not match or match["provider"] != PROVIDER or match["reported"] != "true":
+                    continue
+                day = _day(match["stamp"])
+                if day < since:
+                    continue
+                bucket = days[day].setdefault(
+                    _model_name(match["model"]), {name: 0 for name in TOKEN_FIELDS},
+                )
+                bucket["inputTokens"] += int(match["input"])
+                bucket["outputTokens"] += int(match["output"])
+                bucket["cacheReadTokens"] += int(match["read"])
+                bucket["cacheCreationTokens"] += int(match["write"])
 
     daily: list[dict] = []
     for day in sorted(days):

@@ -27,7 +27,7 @@
       "referenceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
     },
     "google": {
-      "fetchUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "fetchUrl": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
       "referenceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
     },
     "kimi": {

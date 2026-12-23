@@ -452,13 +452,16 @@ class DailyBranchTests(unittest.TestCase):
             [call.args[0] for call in git.call_args_list],
         )
 
+    @patch.object(usage_git, "_branch_data_covered_by_snapshot", return_value=False)
     @patch.object(
         usage_git,
         "_completed_local_daily_branches",
         return_value=[(date(2026, 8, 2), "usage/2026-08-02")],
     )
     @patch.object(usage_git, "_current_branch", return_value="usage/2026-08-03")
-    def test_keeps_completed_local_branch_with_unfinalized_data(self, _current, _completed) -> None:
+    def test_keeps_completed_local_branch_with_unfinalized_data(
+        self, _current, _completed, _covered
+    ) -> None:
         with patch.object(
             usage_git,
             "_git",
@@ -701,6 +704,109 @@ class RealRepositoryCleanupTests(unittest.TestCase):
 
         usage_git._cleanup_completed_local_branches(date(2026, 8, 3))
         self.assertIn("usage/2026-08-02", self.branches())
+
+    def test_deletes_completed_branch_when_snapshot_has_newer_other_machine_data(self) -> None:
+        """Another machine pushed later on the same day, so the snapshot holds strictly more."""
+        self.write(
+            "data/personal/antigravity.json",
+            '{"2026-08-01": {"totalTokens": 100, "models": {"gemini-4-neon": {"totalTokens": 100}}}}\n',
+        )
+        self.commit("chore(data): finalize 2026-08-01 snapshot")
+
+        self.git("branch", "usage/2026-08-02")
+        self.git("switch", "-q", "usage/2026-08-02")
+        self.write(
+            "data/personal/antigravity.json",
+            '{"2026-08-01": {"totalTokens": 100, "models": {"gemini-4-neon": {"totalTokens": 100}}},\n'
+            ' "2026-08-02": {"totalTokens": 500, "models": {"gemini-4-neon": {"totalTokens": 500}}}}\n',
+        )
+        self.commit("chore(data): sync personal usage")
+
+        self.git("switch", "-q", "main")
+        self.write(
+            "data/personal/antigravity.json",
+            '{"2026-08-01": {"totalTokens": 100, "models": {"gemini-4-neon": {"totalTokens": 100}}},\n'
+            ' "2026-08-02": {"totalTokens": 900, "models": {"gemini-4-neon": {"totalTokens": 900}}}}\n',
+        )
+        self.commit("chore(data): finalize 2026-08-02 snapshot")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+
+        usage_git._cleanup_completed_local_branches(date(2026, 8, 3))
+        self.assertNotIn("usage/2026-08-02", self.branches())
+
+    def test_keeps_completed_branch_when_local_store_has_higher_tokens_than_snapshot(self) -> None:
+        self.write(
+            "data/work/claude.json",
+            '{"2026-08-01": {"totalTokens": 100, "models": {"claude-opus-5": {"totalTokens": 100}}}}\n',
+        )
+        self.commit("chore(data): finalize 2026-08-01 snapshot")
+
+        self.git("branch", "usage/2026-08-02")
+        self.git("switch", "-q", "usage/2026-08-02")
+        self.write(
+            "data/work/claude.json",
+            '{"2026-08-01": {"totalTokens": 100, "models": {"claude-opus-5": {"totalTokens": 100}}},\n'
+            ' "2026-08-02": {"totalTokens": 900, "models": {"claude-opus-5": {"totalTokens": 900}}}}\n',
+        )
+        self.commit("chore(data): sync work usage")
+
+        self.git("switch", "-q", "main")
+        self.write(
+            "data/work/claude.json",
+            '{"2026-08-01": {"totalTokens": 100, "models": {"claude-opus-5": {"totalTokens": 100}}},\n'
+            ' "2026-08-02": {"totalTokens": 500, "models": {"claude-opus-5": {"totalTokens": 500}}}}\n',
+        )
+        self.commit("chore(data): finalize 2026-08-02 snapshot")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+
+        usage_git._cleanup_completed_local_branches(date(2026, 8, 3))
+        self.assertIn("usage/2026-08-02", self.branches())
+
+    def test_keeps_completed_branch_when_non_canonical_data_differs(self) -> None:
+        self.write("data/multica.json", '{"2026-08-02": {"tasks": {"work": {"codex": {"total": 1}}}}}\n')
+        self.commit("chore(data): finalize 2026-08-01 snapshot")
+
+        self.git("branch", "usage/2026-08-02")
+        self.git("switch", "-q", "usage/2026-08-02")
+        self.write("data/multica.json", '{"2026-08-02": {"tasks": {"work": {"codex": {"total": 5}}}}}\n')
+        self.commit("chore(data): sync multica tasks")
+
+        self.git("switch", "-q", "main")
+        self.write("data/multica.json", '{"2026-08-02": {"tasks": {"work": {"codex": {"total": 2}}}}}\n')
+        self.commit("chore(data): finalize 2026-08-02 snapshot")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+
+        usage_git._cleanup_completed_local_branches(date(2026, 8, 3))
+        self.assertIn("usage/2026-08-02", self.branches())
+
+    def test_keeps_completed_branch_when_local_has_official_cost_missing_from_snapshot(self) -> None:
+        self.write("data/work/claude.json", '{"2026-08-01": {"totalTokens": 100, "totalCost": 1.0, "costSource": "official"}}\n')
+        self.commit("chore(data): finalize 2026-08-01 snapshot")
+
+        self.git("branch", "usage/2026-08-02")
+        self.git("switch", "-q", "usage/2026-08-02")
+        self.write("data/work/claude.json", '{"2026-08-01": {"totalTokens": 100, "totalCost": 1.0, "costSource": "official"}, "2026-08-02": {"totalTokens": 500, "totalCost": 2.5, "costSource": "official"}}\n')
+        self.commit("chore(data): sync work usage")
+
+        self.git("switch", "-q", "main")
+        self.write("data/work/claude.json", '{"2026-08-01": {"totalTokens": 100, "totalCost": 1.0, "costSource": "official"}, "2026-08-02": {"totalTokens": 500, "totalCost": 0.0, "costSource": "unpriced"}}\n')
+        self.commit("chore(data): finalize 2026-08-02 snapshot")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+
+        usage_git._cleanup_completed_local_branches(date(2026, 8, 3))
+        self.assertIn("usage/2026-08-02", self.branches())
+
+    def test_branch_coverage_fails_closed_on_git_show_timeout(self) -> None:
+        with patch.object(
+            usage_git,
+            "_git",
+            side_effect=[
+                result(stdout="M\0data/work/claude.json\0"),
+                result(returncode=124, stderr="git timed out"),
+                result(stdout='{"2026-08-02": {"totalTokens": 100}}'),
+            ],
+        ):
+            self.assertFalse(usage_git._branch_data_covered_by_snapshot("snap", "usage/2026-08-02"))
 
 
 class RealRepositoryMainRefTests(unittest.TestCase):

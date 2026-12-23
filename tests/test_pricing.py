@@ -385,6 +385,55 @@ columns:[{title:`Model`},{title:`Input`},{title:`Output`},{title:`Cached Input`}
         self.assertEqual(rates["gemini-3-flash-preview"]["cacheRead"], 0.05)
         self.assertEqual(rates["gemini-future-flash"]["input"], 0.75)
 
+    def test_google_parser_reads_markdown_pricing_format(self) -> None:
+        source = """
+## Gemini 3.1 Pro Preview {#gemini-3.1-pro-preview}
+
+Standard
+
+<table>
+<tbody>
+<tr><th>Input price</th><th>Not available</th><th>$2.00, prompts <= 200k tokens\n$4.00, prompts > 200k tokens</th></tr>
+<tr><td>Output price (including thinking tokens)</td><td>Not available</td><td>$12.00, prompts <= 200k tokens\n$18.00, prompts > 200k</td></tr>
+<tr><td>Context caching price</td><td>Not available</td><td>$0.20, prompts <= 200k tokens\n$0.40, prompts > 200k</td></tr>
+</tbody>
+</table>
+
+## Gemini Carbon {#gemini-4-carbon .new-badge}
+
+Standard
+
+<table>
+<tbody>
+<tr><th>Input price</th><th>Not available</th><th>$4.00</th></tr>
+<tr><td>Output price</td><td>Not available</td><td>$16.00</td></tr>
+<tr><td>Context caching price</td><td>Not available</td><td>$0.40</td></tr>
+</tbody>
+</table>
+
+## Gemini Incomplete {#gemini-4-incomplete}
+
+No pricing table yet.
+
+## Other Section
+
+<table>
+<tbody>
+<tr><th>Input price</th><th>Not available</th><th>$99.00</th></tr>
+<tr><td>Output price</td><td>Not available</td><td>$99.00</td></tr>
+<tr><td>Context caching price</td><td>Not available</td><td>$99.00</td></tr>
+</tbody>
+</table>
+"""
+        rates = update_pricing.parse_google(source, date(2026, 12, 23))
+        self.assertEqual(rates["gemini-3.1-pro-preview"]["input"], 2.0)
+        self.assertEqual(rates["gemini-3.1-pro-preview"]["output"], 12.0)
+        self.assertEqual(rates["gemini-3.1-pro-preview"]["cacheRead"], 0.2)
+        self.assertEqual(rates["gemini-4-carbon"]["input"], 4.0)
+        self.assertEqual(rates["gemini-4-carbon"]["output"], 16.0)
+        self.assertEqual(rates["gemini-4-carbon"]["cacheRead"], 0.4)
+        self.assertNotIn("gemini-4-incomplete", rates)
+
     def test_daily_audit_fails_for_an_observed_public_model_without_a_rate(self) -> None:
         table = {
             "schemaVersion": 1,

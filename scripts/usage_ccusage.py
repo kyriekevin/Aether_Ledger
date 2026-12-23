@@ -22,13 +22,19 @@ from pricing import (
 
 CCUSAGE_RUNNER = [sys.executable, str(Path(__file__).with_name("ccusage_runtime.py"))]
 
-CCUSAGE_CMD = [*CCUSAGE_RUNNER, "daily", "--json", "--by-agent"]
+CCUSAGE_CMD = [
+    *CCUSAGE_RUNNER, "daily", "--json", "--by-agent",
+    "--timezone", "Asia/Shanghai",
+]
 
 CCUSAGE_TIMEOUT_SECONDS = 180
 
 TRAEX_CODEX_HOME = Path.home() / ".trae" / "cli"
 
-CCUSAGE_CODEX_CMD = [*CCUSAGE_RUNNER, "codex", "daily", "--json"]
+CCUSAGE_CODEX_CMD = [
+    *CCUSAGE_RUNNER, "codex", "daily", "--json",
+    "--timezone", "Asia/Shanghai",
+]
 
 _SESSION_MODEL_RE = re.compile(r'("model"\s*:\s*")([^"]+)(")')
 # ccusage's Codex reader only parses millisecond precision; a session that

@@ -957,6 +957,31 @@ class LowercasedCodexHomeTests(unittest.TestCase):
             "gemini-3-flash-preview",
         )
 
+    def test_normalise_model_strips_gateway_routes_and_resolves_deepseek_flash(self) -> None:
+        cases = {
+            "proxy/region/gemini-4-neon": "gemini-4-neon",
+            "proxy/region/gemini-4-hydrogen": "gemini-4-hydrogen",
+            "group/deepseek-v4.1-flash": "deepseek-v4.1-flash",
+            "group/nested/gpt-6-astra": "gpt-6-astra",
+            "auto/deepseek-v4.1-flash": "deepseek-v4.1-flash",
+            "agy-cli/claude-opus-5-5": "claude-opus-5-5",
+            "codex/gpt-5.6-sol": "gpt-5.6-sol",
+            "traex/openrouter-3o": "claude-opus-4-8",
+            "deepseek-flash": "deepseek-v4.1-flash",
+            "DeepSeek-Flash": "deepseek-v4.1-flash",
+            # Genuine vendor/model slugs stay untouched.
+            "nvidia/nemotron-3-ultra-550b-a55b:free": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        }
+        for raw, expected in cases.items():
+            with self.subTest(raw=raw):
+                self.assertEqual(usage_schema._normalise_model(raw), expected)
+
+    def test_ccusage_commands_pin_shanghai_timezone(self) -> None:
+        for cmd in (usage_ccusage.CCUSAGE_CMD, usage_ccusage.CCUSAGE_CODEX_CMD):
+            self.assertIn("--timezone", cmd)
+            tz_index = cmd.index("--timezone")
+            self.assertEqual(cmd[tz_index + 1], "Asia/Shanghai")
+
     def test_opaque_claude_aliases_resolve_to_real_opus_slugs(self) -> None:
         # openrouter-1o/2o/3o front Anthropic Opus 4.6/4.7/4.8; suffixed variants
         # (__max) and capitalisation must resolve to the same real slug so ccusage

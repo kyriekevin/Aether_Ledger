@@ -27,10 +27,6 @@ ALL_STORES = {**AGENT_STORES, **HISTORICAL_STORES}
 # so one an older writer recreated on a day branch is removed on the next run.
 RETIRED_STORES = ("dsh.json", "dsh-multica.json", "opencode.json")
 
-EFFORT_LEVELS = frozenset({"none", "low", "medium", "high", "xhigh", "max"})
-
-SPEED_LEVELS = frozenset({"standard", "fast"})
-
 _ALIAS_PREFIXES = (
     ("openrouter-3o", "claude-opus-4-8"),
     ("openrouter-2o", "claude-opus-4-7"),
@@ -38,9 +34,20 @@ _ALIAS_PREFIXES = (
 )
 
 _MODEL_ALIASES = {
+    "deepseek-flash": "deepseek-v4.1-flash",
     "gemini-3.1-pro": "gemini-3.1-pro-preview",
     "gemini-3-flash": "gemini-3-flash-preview",
 }
+
+_PUBLIC_MODEL_PREFIXES = (
+    "claude-",
+    "deepseek-",
+    "gemini-",
+    "gpt-",
+    "kimi-",
+    "minimax-",
+    "openrouter-",
+)
 
 
 def _normalise_model(name: str) -> str:
@@ -52,9 +59,13 @@ def _normalise_model(name: str) -> str:
     the real slug they front before the (already lowercased) name is returned.
     """
     lowered = name.lower()
-    route, _, model = lowered.partition("/")
-    if route in {"traex", "traex-cn", "traex-sg"} and model:
-        lowered = model
+    if "/" in lowered:
+        route, _, rest = lowered.partition("/")
+        tail = lowered.rsplit("/", 1)[-1]
+        if tail.startswith(_PUBLIC_MODEL_PREFIXES):
+            lowered = tail
+        elif route in {"traex", "traex-cn", "traex-sg"} and rest:
+            lowered = rest
     if lowered.startswith("gemini-4-"):
         for suffix in ("-high", "-medium", "-low"):
             if lowered.endswith(suffix):
