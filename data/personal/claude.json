@@ -35,9 +35,9 @@
     "totalTokens": 6595533
   },
   "2026-12-01": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "agy-cli/gemini-4-neon": {
+      "gemini-4-neon": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 0,
         "inputTokens": 44317,
@@ -45,48 +45,48 @@
         "totalTokens": 44388
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.134016,
     "totalTokens": 44388
   },
   "2026-12-02": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "agy-cli/claude-sonnet-5-5": {
+      "claude-sonnet-5-5": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 8339586,
         "inputTokens": 931672,
         "outputTokens": 58429,
         "totalTokens": 9329687
       },
-      "agy-cli/gemini-4-hydrogen": {
+      "deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 23586048,
+        "inputTokens": 431193,
+        "outputTokens": 214306,
+        "totalTokens": 24231547
+      },
+      "gemini-4-hydrogen": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 129671,
         "inputTokens": 105589,
         "outputTokens": 16056,
         "totalTokens": 251316
       },
-      "agy-cli/gemini-4-neon": {
+      "gemini-4-neon": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 0,
         "inputTokens": 22405,
         "outputTokens": 32,
         "totalTokens": 22437
-      },
-      "deepseek-flash": {
-        "cacheCreationTokens": 0,
-        "cacheReadTokens": 23586048,
-        "inputTokens": 431193,
-        "outputTokens": 214306,
-        "totalTokens": 24231547
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 4.165857813,
     "totalTokens": 33834987
   },
   "2026-12-03": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 19998976,
         "inputTokens": 221085,
@@ -94,13 +94,13 @@
         "totalTokens": 20419515
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.42566415599999996,
     "totalTokens": 20419515
   },
   "2026-12-04": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 1538944,
         "inputTokens": 56746,
@@ -108,13 +108,13 @@
         "totalTokens": 1605318
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.037811064,
     "totalTokens": 1605318
   },
   "2026-12-05": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 56518016,
         "inputTokens": 608797,
@@ -122,13 +122,13 @@
         "totalTokens": 57316546
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.7494267960000001,
     "totalTokens": 57316546
   },
   "2026-12-08": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 8907648,
         "inputTokens": 114328,
@@ -136,13 +136,13 @@
         "totalTokens": 9081001
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.158574288,
     "totalTokens": 9081001
   },
   "2026-12-09": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 57472,
         "inputTokens": 30941,
@@ -150,13 +150,13 @@
         "totalTokens": 91076
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.012822732,
     "totalTokens": 91076
   },
   "2026-12-10": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 4942080,
         "inputTokens": 90411,
@@ -164,13 +164,13 @@
         "totalTokens": 5075553
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.10845018,
     "totalTokens": 5075553
   },
   "2026-12-11": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 20761728,
         "inputTokens": 211075,
@@ -178,13 +178,13 @@
         "totalTokens": 21049471
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.279894468,
     "totalTokens": 21049471
   },
   "2026-12-12": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 47816960,
         "inputTokens": 728096,
@@ -192,13 +192,13 @@
         "totalTokens": 48898219
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.9291261599999999,
     "totalTokens": 48898219
   },
   "2026-12-13": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 42800512,
         "inputTokens": 418444,
@@ -206,13 +206,13 @@
         "totalTokens": 43481367
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.6972294720000001,
     "totalTokens": 43481367
   },
   "2026-12-14": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 20913920,
         "inputTokens": 229951,
@@ -220,13 +220,13 @@
         "totalTokens": 21380079
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.47791842,
     "totalTokens": 21380079
   },
   "2026-12-15": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 21651712,
         "inputTokens": 255797,
@@ -234,13 +234,13 @@
         "totalTokens": 22093948
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.43037617199999995,
     "totalTokens": 22093948
   },
   "2026-12-16": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 18823424,
         "inputTokens": 362713,
@@ -248,13 +248,13 @@
         "totalTokens": 19275943
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.32952164399999995,
     "totalTokens": 19275943
   },
   "2026-12-17": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 9977472,
         "inputTokens": 309392,
@@ -262,13 +262,13 @@
         "totalTokens": 10368610
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.250777632,
     "totalTokens": 10368610
   },
   "2026-12-18": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 151552,
         "inputTokens": 38523,
@@ -276,13 +276,13 @@
         "totalTokens": 191072
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.013662612,
     "totalTokens": 191072
   },
   "2026-12-19": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 67575168,
         "inputTokens": 414394,
@@ -290,13 +290,13 @@
         "totalTokens": 68417998
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 1.0438924079999998,
     "totalTokens": 68417998
   },
   "2026-12-20": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 17103744,
         "inputTokens": 227122,
@@ -304,13 +304,13 @@
         "totalTokens": 17447174
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.310328664,
     "totalTokens": 17447174
   },
   "2026-12-21": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 1017856,
         "inputTokens": 73460,
@@ -318,13 +318,13 @@
         "totalTokens": 1105648
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.04534353599999999,
     "totalTokens": 1105648
   },
   "2026-12-22": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 52690372,
         "inputTokens": 720325,
@@ -332,13 +332,13 @@
         "totalTokens": 53795028
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.993436932,
     "totalTokens": 53795028
   },
   "2026-12-23": {
-    "costSource": "unpriced",
+    "costSource": "official",
     "models": {
-      "deepseek-flash": {
+      "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 6349440,
         "inputTokens": 300622,
@@ -346,7 +346,21 @@
         "totalTokens": 6693775
       }
     },
-    "totalCost": 0.0,
+    "totalCost": 0.18073883999999996,
     "totalTokens": 6693775
+  },
+  "2026-12-24": {
+    "costSource": "official",
+    "models": {
+      "deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 16626176,
+        "inputTokens": 160031,
+        "outputTokens": 55009,
+        "totalTokens": 16841216
+      }
+    },
+    "totalCost": 0.21377715600000002,
+    "totalTokens": 16841216
   }
 }
