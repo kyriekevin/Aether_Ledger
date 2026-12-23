@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import fcntl
+import json
 import os
 import subprocess
 import sys
@@ -276,6 +277,158 @@ def _completed_local_daily_branches(before: date) -> list[tuple[date, str]]:
     return sorted(completed)
 
 
+_CANONICAL_ENTRY_KEYS = frozenset({
+    "totalTokens", "totalCost", "costSource", "models", "imageCount",
+    "routing", "quota",
+})
+_MODEL_COMPONENT_KEYS = (
+    "totalTokens", "inputTokens", "outputTokens",
+    "cacheCreationTokens", "cacheReadTokens",
+)
+
+
+def _nonneg_int(value: object) -> int | None:
+    if type(value) is int and value >= 0:
+        return value
+    return None
+
+
+def _is_canonical_agent_store(path: str) -> bool:
+    parts = Path(path).parts
+    return (
+        len(parts) == 3
+        and parts[0] == "data"
+        and parts[1] in DURABLE_NODES
+        and parts[2] in usage_schema.ALL_STORES.values()
+    )
+
+
+def _model_tokens_covered(local_models: object, snapshot_models: object) -> bool:
+    if not isinstance(local_models, dict) or not isinstance(snapshot_models, dict):
+        return local_models == snapshot_models
+
+    def canonicalize(models: dict) -> dict[str, dict[str, int]] | None:
+        totals: dict[str, dict[str, int]] = {}
+        for name, payload in models.items():
+            canonical = usage_schema._normalise_model(name)
+            bucket = totals.setdefault(canonical, {})
+            if isinstance(payload, dict):
+                for key, raw in payload.items():
+                    if key not in _MODEL_COMPONENT_KEYS:
+                        return None
+                    val = _nonneg_int(raw)
+                    if val is None:
+                        return None
+                    bucket[key] = bucket.get(key, 0) + val
+            else:
+                val = _nonneg_int(payload)
+                if val is None:
+                    return None
+                bucket["totalTokens"] = bucket.get("totalTokens", 0) + val
+        return totals
+
+    local_totals = canonicalize(local_models)
+    snap_totals = canonicalize(snapshot_models)
+    if local_totals is None or snap_totals is None:
+        return False
+    for model, components in local_totals.items():
+        snap_components = snap_totals.get(model)
+        if snap_components is None:
+            return False
+        for key, value in components.items():
+            if key not in snap_components or value > snap_components[key]:
+                return False
+    return True
+
+
+def _store_covered_by(local_store: object, snapshot_store: object) -> bool:
+    """True when every day and metric in *local_store* is <= *snapshot_store*."""
+    if not isinstance(local_store, dict) or not isinstance(snapshot_store, dict):
+        return False
+    for day, local_entry in local_store.items():
+        if day not in snapshot_store:
+            return False
+        snap_entry = snapshot_store[day]
+        if isinstance(local_entry, dict) and isinstance(snap_entry, dict):
+            if not set(local_entry) <= _CANONICAL_ENTRY_KEYS:
+                return False
+            local_tokens = _nonneg_int(local_entry.get("totalTokens", 0))
+            snap_tokens = _nonneg_int(snap_entry.get("totalTokens", 0))
+            if local_tokens is None or snap_tokens is None or local_tokens > snap_tokens:
+                return False
+            local_img = _nonneg_int(local_entry.get("imageCount", 0))
+            snap_img = _nonneg_int(snap_entry.get("imageCount", 0))
+            if local_img is None or snap_img is None or local_img > snap_img:
+                return False
+            if local_tokens == snap_tokens:
+                if local_entry.get("costSource") == "official" and snap_entry.get("costSource") != "official":
+                    return False
+                local_cost = local_entry.get("totalCost", 0.0)
+                snap_cost = snap_entry.get("totalCost", 0.0)
+                if (
+                    isinstance(local_cost, bool) or not isinstance(local_cost, (int, float))
+                    or isinstance(snap_cost, bool) or not isinstance(snap_cost, (int, float))
+                    or local_cost > snap_cost + 1e-9
+                ):
+                    return False
+            if "models" in local_entry and not _model_tokens_covered(
+                local_entry["models"], snap_entry.get("models")
+            ):
+                return False
+            for extra in ("routing", "quota"):
+                if extra in local_entry and local_entry[extra] != snap_entry.get(extra):
+                    return False
+        elif (
+            isinstance(local_entry, (int, float))
+            and not isinstance(local_entry, bool)
+            and isinstance(snap_entry, (int, float))
+            and not isinstance(snap_entry, bool)
+        ):
+            if local_entry > snap_entry:
+                return False
+        elif local_entry != snap_entry:
+            return False
+    return True
+
+
+def _branch_data_covered_by_snapshot(snapshot_commit: str, branch: str) -> bool:
+    """True when every data/ store on *branch* is monotonically covered by *snapshot_commit*.
+
+    A local branch often stops syncing before another machine pushes later on the
+    same day. The finalized snapshot on main then holds strictly higher totals,
+    so a raw `git diff --quiet` reports a difference even though the local branch
+    carries nothing unpublished. Any git error, non-canonical path, or unexpected
+    status fails closed so local data is never deleted on ambiguity.
+    """
+    changed = _git(["diff", "--name-status", "-z", snapshot_commit, branch, "--", "data"])
+    if changed.returncode != 0:
+        return False
+    tokens = [token for token in changed.stdout.split("\0") if token]
+    if len(tokens) % 2 != 0:
+        return False
+    for index in range(0, len(tokens), 2):
+        status, path = tokens[index], tokens[index + 1]
+        if Path(path).name in usage_schema.RETIRED_STORES:
+            continue
+        if status == "D":
+            # File exists in snapshot_commit but not on branch; branch holds nothing here.
+            continue
+        if status != "M" or not _is_canonical_agent_store(path):
+            return False
+        local_blob = _git(["show", f"{branch}:{path}"])
+        snap_blob = _git(["show", f"{snapshot_commit}:{path}"])
+        if local_blob.returncode != 0 or snap_blob.returncode != 0:
+            return False
+        try:
+            local_store = json.loads(local_blob.stdout)
+            snap_store = json.loads(snap_blob.stdout)
+        except json.JSONDecodeError:
+            return False
+        if not _store_covered_by(local_store, snap_store):
+            return False
+    return True
+
+
 def _cleanup_completed_local_branches(before: date) -> None:
     """Delete only local usage branches that hold nothing of their own.
 
@@ -323,7 +476,7 @@ def _cleanup_completed_local_branches(before: date) -> None:
             print(f"cannot compare local {branch} with its finalized snapshot "
                   f"({published.stderr.strip()}); keeping it", file=sys.stderr)
             continue
-        if published.returncode == 1:
+        if published.returncode == 1 and not _branch_data_covered_by_snapshot(snapshot_commit, branch):
             print(f"local {branch} holds data missing from its finalized snapshot; keeping it",
                   file=sys.stderr)
             continue

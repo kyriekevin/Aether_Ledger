@@ -361,10 +361,16 @@ def parse_google(page: str, _as_of: date) -> dict[str, dict]:
     text/image session accounting; the first dollar value is the applicable one.
     """
     candidates: dict[str, dict] = {}
-    markers = list(re.finditer(r'<h2 id="(gemini-[^"]+)"', page))
-    for index, marker in enumerate(markers):
-        model = marker.group(1)
-        end = markers[index + 1].start() if index + 1 < len(markers) else len(page)
+    heading_re = re.compile(r"(?:<h2\b|^## )", re.MULTILINE)
+    markers = list(re.finditer(
+        r'(?:<h2 id="(gemini-[^"]+)"|^## [^\n]*\{:?\s*#(gemini-[^}\s]+)[^}]*\})',
+        page,
+        re.MULTILINE,
+    ))
+    for marker in markers:
+        model = marker.group(1) or marker.group(2)
+        next_heading = heading_re.search(page, marker.end())
+        end = next_heading.start() if next_heading else len(page)
         section = page[marker.end():end]
         parser = _HtmlTableRows()
         parser.feed(section)
