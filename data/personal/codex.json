@@ -2470,13 +2470,13 @@
     "models": {
       "gpt-6-luna": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 367880,
-        "inputTokens": 40334,
-        "outputTokens": 4008,
-        "totalTokens": 412222
+        "cacheReadTokens": 387888,
+        "inputTokens": 60807,
+        "outputTokens": 4603,
+        "totalTokens": 453298
       }
     },
-    "totalCost": 0.009716200000000001,
-    "totalTokens": 412222
+    "totalCost": 0.012261080000000002,
+    "totalTokens": 453298
   }
 }
