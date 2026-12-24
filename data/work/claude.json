@@ -1993,20 +1993,20 @@
     "models": {
       "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 19574656,
-        "inputTokens": 559099,
-        "outputTokens": 88555,
-        "totalTokens": 20222310
+        "cacheReadTokens": 19585664,
+        "inputTokens": 568934,
+        "outputTokens": 90301,
+        "totalTokens": 20244899
       },
       "gemini-4-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 107057583,
-        "inputTokens": 7653218,
-        "outputTokens": 827463,
-        "totalTokens": 115538264
+        "cacheReadTokens": 110566240,
+        "inputTokens": 8047655,
+        "outputTokens": 841462,
+        "totalTokens": 119455357
       }
     },
-    "totalCost": 51.821680086,
-    "totalTokens": 135760574
+    "totalCost": 53.746386384000004,
+    "totalTokens": 139700256
   }
 }
