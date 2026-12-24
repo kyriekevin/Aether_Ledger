@@ -1993,10 +1993,10 @@
     "models": {
       "deepseek-v4.1-flash": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 1961344,
-        "inputTokens": 216557,
-        "outputTokens": 29934,
-        "totalTokens": 2207835
+        "cacheReadTokens": 15307648,
+        "inputTokens": 540303,
+        "outputTokens": 75637,
+        "totalTokens": 15923588
       },
       "gemini-4-neon": {
         "cacheCreationTokens": 0,
@@ -2006,7 +2006,7 @@
         "totalTokens": 89604150
       }
     },
-    "totalCost": 39.016462014,
-    "totalTokens": 91811985
+    "totalCost": 39.248507238,
+    "totalTokens": 105527738
   }
 }
