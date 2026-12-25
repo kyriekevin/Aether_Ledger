@@ -2000,13 +2000,34 @@
       },
       "gemini-4-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 231516692,
-        "inputTokens": 18699605,
-        "outputTokens": 2321207,
-        "totalTokens": 252537504
+        "cacheReadTokens": 244056449,
+        "inputTokens": 19884060,
+        "outputTokens": 2467323,
+        "totalTokens": 266407832
       }
     },
-    "totalCost": 126.105283188,
-    "totalTokens": 273018038
+    "totalCost": 133.73135173799997,
+    "totalTokens": 286888366
+  },
+  "2026-12-25": {
+    "costSource": "official",
+    "models": {
+      "deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 28288,
+        "inputTokens": 16839,
+        "outputTokens": 3053,
+        "totalTokens": 48180
+      },
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 98614033,
+        "inputTokens": 6988593,
+        "outputTokens": 691202,
+        "totalTokens": 106293828
+      }
+    },
+    "totalCost": 46.134798978000006,
+    "totalTokens": 106342008
   }
 }
