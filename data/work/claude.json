@@ -2033,15 +2033,22 @@
   "2026-12-26": {
     "costSource": "official",
     "models": {
+      "deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 12288,
+        "inputTokens": 9728,
+        "outputTokens": 2956,
+        "totalTokens": 24972
+      },
       "gemini-4-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 37285858,
-        "inputTokens": 2414286,
-        "outputTokens": 275336,
-        "totalTokens": 39975480
+        "cacheReadTokens": 42523138,
+        "inputTokens": 2795904,
+        "outputTokens": 338834,
+        "totalTokens": 45657876
       }
     },
-    "totalCost": 16.9657767,
-    "totalTokens": 39975480
+    "totalCost": 19.855232028,
+    "totalTokens": 45682848
   }
 }
