@@ -606,10 +606,10 @@
       },
       "gemini-pro-orchestrator-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 33778367,
-        "inputTokens": 2505308,
-        "outputTokens": 120427,
-        "totalTokens": 36404102
+        "cacheReadTokens": 34036246,
+        "inputTokens": 2508104,
+        "outputTokens": 122163,
+        "totalTokens": 36666513
       }
     },
     "totalCost": 0.0,
@@ -620,20 +620,20 @@
     "models": {
       "gemini-flash-worker-agy": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 811323,
-        "inputTokens": 231844,
-        "outputTokens": 789,
-        "totalTokens": 1043956
+        "cacheReadTokens": 5240580,
+        "inputTokens": 907258,
+        "outputTokens": 7344,
+        "totalTokens": 6155182
       },
       "gemini-pro-orchestrator-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 473368,
-        "inputTokens": 251683,
-        "outputTokens": 2542,
-        "totalTokens": 727593
+        "cacheReadTokens": 10461363,
+        "inputTokens": 1414273,
+        "outputTokens": 38031,
+        "totalTokens": 11913667
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 1777943
+    "totalTokens": 18150745
   }
 }
