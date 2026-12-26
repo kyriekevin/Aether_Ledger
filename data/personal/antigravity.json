@@ -610,10 +610,17 @@
         "inputTokens": 2508104,
         "outputTokens": 122163,
         "totalTokens": 36666513
+      },
+      "orchestrator (neon)": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 257879,
+        "inputTokens": 2796,
+        "outputTokens": 1736,
+        "totalTokens": 262411
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 51022898
+    "totalTokens": 51279259
   },
   "2026-12-26": {
     "costSource": "unpriced",
@@ -631,9 +638,16 @@
         "inputTokens": 1433156,
         "outputTokens": 40259,
         "totalTokens": 12977725
+      },
+      "orchestrator (neon)": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 674158,
+        "inputTokens": 8081,
+        "outputTokens": 5720,
+        "totalTokens": 687959
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 19216720
+    "totalTokens": 19820866
   }
 }
