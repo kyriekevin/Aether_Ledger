@@ -1106,5 +1106,184 @@ class GitCatchUpTests(unittest.TestCase):
         self.assertNotIn("rebase --continue", printed)
 
 
+class TryPushAndResurrectionTests(unittest.TestCase):
+    """Real-Git regression guards against resurrecting deleted daily branches.
+
+    A machine that sleeps with an unpushed commit on `usage/YYYY-MM-DD` and
+    wakes after rollover merged and deleted that remote branch must neither
+    recreate the dead branch during `prepare_daily_branch` nor recreate it via
+    `_try_push` if the remote disappeared mid-run.
+    """
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        root = Path(self._tmp.name)
+        env = patch.dict(
+            os.environ,
+            {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull},
+        )
+        env.start()
+        self.addCleanup(env.stop)
+
+        self.remote = root / "remote.git"
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.remote)],
+                       check=True)
+        self.repo = root / "repo"
+        subprocess.run(["git", "clone", "-q", str(self.remote), str(self.repo)],
+                       check=True)
+        for k, v in (("user.name", "Test"), ("user.email", "test@example.invalid"),
+                     ("commit.gpgsign", "false")):
+            self.git("config", k, v)
+        (self.repo / "seed").write_text("0\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "seed")
+        self.git("push", "-q", "-u", "origin", "main")
+
+        self.other = root / "other"
+        subprocess.run(["git", "clone", "-q", str(self.remote), str(self.other)],
+                       check=True)
+        for k, v in (("user.name", "Other"), ("user.email", "o@example.invalid"),
+                     ("commit.gpgsign", "false")):
+            subprocess.run(["git", "config", k, v], cwd=self.other, check=True)
+
+        patcher = patch.object(usage_schema, "DATA_REPO_DIR", self.repo)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def git(self, *args: str, cwd: Path | None = None, check: bool = True) -> str:
+        r = subprocess.run(
+            ["git", *args],
+            cwd=cwd or self.repo,
+            capture_output=True,
+            text=True,
+        )
+        if check:
+            self.assertEqual(r.returncode, 0, f"git {' '.join(args)}: {r.stderr}")
+        return r.stdout.strip()
+
+    def remote_has_branch(self, branch: str) -> bool:
+        out = self.git("ls-remote", "--heads", "origin", branch)
+        return bool(out.strip())
+
+    def _start_daily_branch(self, branch: str) -> None:
+        self.git("switch", "-q", "-c", branch)
+        self.git("push", "-q", "-u", "origin", branch)
+
+    def test_prepare_daily_branch_does_not_resurrect_deleted_old_branch(self) -> None:
+        self._start_daily_branch("usage/2026-12-24")
+        # Local machine commits while offline; commit stays unpushed.
+        (self.repo / "personal.txt").write_text("offline\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "chore(data): sync personal usage")
+
+        # Meanwhile rollover deletes usage/2026-12-24 and opens usage/2026-12-26.
+        self.git("push", "-q", "origin", "--delete", "usage/2026-12-24", cwd=self.other)
+        self.git("switch", "-q", "-c", "usage/2026-12-26", cwd=self.other)
+        self.git("push", "-q", "-u", "origin", "usage/2026-12-26", cwd=self.other)
+
+        with redirect_stderr(io.StringIO()):
+            ready = usage_git.prepare_daily_branch(date(2026, 12, 26))
+
+        self.assertTrue(ready)
+        self.assertEqual(usage_git._current_branch(), "usage/2026-12-26")
+        self.assertFalse(
+            self.remote_has_branch("usage/2026-12-24"),
+            "pruned old daily branch must never be pushed back to origin",
+        )
+
+    def test_prepare_daily_branch_pushes_unpushed_commit_while_old_branch_is_live(self) -> None:
+        self._start_daily_branch("usage/2026-12-24")
+        (self.repo / "personal.txt").write_text("late-night\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "chore(data): sync personal usage")
+        local_head = self.git("rev-parse", "HEAD")
+
+        with redirect_stderr(io.StringIO()):
+            ready = usage_git.prepare_daily_branch(date(2026, 12, 25))
+
+        self.assertFalse(ready, "must wait for rollover while yesterday still exists")
+        self.assertEqual(
+            self.git("ls-remote", "--heads", "origin", "usage/2026-12-24").split()[0],
+            local_head,
+        )
+
+    def test_try_push_refuses_to_resurrect_branch_deleted_mid_run(self) -> None:
+        self._start_daily_branch("usage/2026-12-24")
+        (self.repo / "personal.txt").write_text("after-sleep\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "chore(data): sync personal usage")
+
+        # Remote branch disappears without this checkout fetching yet.
+        self.git("push", "-q", "origin", "--delete", "usage/2026-12-24", cwd=self.other)
+
+        with redirect_stderr(io.StringIO()):
+            pushed = usage_git._try_push()
+
+        self.assertFalse(pushed)
+        self.assertFalse(
+            self.remote_has_branch("usage/2026-12-24"),
+            "_try_push must atomically refuse to recreate a deleted remote branch",
+        )
+
+    def test_try_push_rebases_and_retries_when_remote_advanced(self) -> None:
+        self._start_daily_branch("usage/2026-12-28")
+        # Another machine advances usage/2026-12-28.
+        self.git("fetch", "-q", "origin", cwd=self.other)
+        self.git("switch", "-q", "--track", "-c", "usage/2026-12-28",
+                 "origin/usage/2026-12-28", cwd=self.other)
+        (self.other / "work.txt").write_text("from-work\n")
+        self.git("add", "-A", cwd=self.other)
+        self.git("commit", "-q", "-m", "chore(data): sync work usage", cwd=self.other)
+        self.git("push", "-q", cwd=self.other)
+
+        # Local machine commits a disjoint file and pushes.
+        (self.repo / "personal.txt").write_text("from-personal\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "chore(data): sync personal usage")
+
+        self.assertTrue(usage_git._try_push())
+        self.assertEqual((self.repo / "work.txt").read_text(), "from-work\n")
+        self.assertEqual((self.repo / "personal.txt").read_text(), "from-personal\n")
+
+    def test_try_push_refuses_non_fast_forward_overwrite(self) -> None:
+        self._start_daily_branch("usage/2026-12-28")
+        (self.repo / "first.txt").write_text("v1\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "first")
+        self.git("push", "-q")
+        remote_before = self.git("rev-parse", "origin/usage/2026-12-28")
+
+        # Rewrite local commit so HEAD is no longer a descendant of origin.
+        (self.repo / "first.txt").write_text("rewritten\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "--amend", "-m", "rewritten")
+
+        # _push_existing_upstream alone must never force-overwrite a non-FF commit.
+        res = usage_git._push_existing_upstream()
+        self.assertIsNotNone(res)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertEqual(
+            self.git("ls-remote", "--heads", "origin", "usage/2026-12-28").split()[0],
+            remote_before,
+        )
+
+    def test_try_push_refuses_mismatched_upstream_branch(self) -> None:
+        self.git("switch", "-q", "--track", "-c", "feat/accidental", "origin/main")
+        (self.repo / "feat.txt").write_text("x\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "feat")
+        main_before = self.git("rev-parse", "origin/main")
+
+        with redirect_stderr(io.StringIO()):
+            pushed = usage_git._try_push()
+
+        self.assertFalse(pushed)
+        self.assertEqual(
+            self.git("ls-remote", "--heads", "origin", "main").split()[0],
+            main_before,
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

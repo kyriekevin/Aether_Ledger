@@ -175,16 +175,71 @@ def _branch_is_ahead() -> bool:
     return r.returncode == 0 and r.stdout.strip() not in ("", "0")
 
 
-def _try_push() -> bool:
-    """Push HEAD; on failure rebase onto upstream and retry once.
+def _push_existing_upstream() -> subprocess.CompletedProcess | None:
+    """Fast-forward HEAD onto its matching remote branch without recreating it.
 
-    Returns True if the remote now matches local HEAD, False otherwise.
+    A plain `git push` creates the remote branch if it is missing. When a
+    machine wakes after rollover merged and deleted an older `usage/YYYY-MM-DD`
+    branch, pushing blindly resurrects that dead branch on origin and deadlocks
+    every subsequent rollover. Pinning `--force-with-lease` to the known
+    remote-tracking OID makes the remote reject the push atomically if the
+    branch was deleted or advanced by another writer, while verifying ancestry
+    first keeps the update strictly fast-forward.
+
+    Returns None when the current branch has no matching remote-tracking ref to
+    push to (detached HEAD, pruned upstream, or mismatched upstream branch).
     """
-    if _git(["push"]).returncode == 0:
+    branch = _current_branch()
+    if not branch:
+        return None
+    upstream_oid = _git(["rev-parse", "--verify", "--quiet", "@{u}"])
+    if upstream_oid.returncode != 0 or not upstream_oid.stdout.strip():
+        return None
+    expected_oid = upstream_oid.stdout.strip()
+    remote = _git(["config", "--get", f"branch.{branch}.remote"])
+    merge_ref = _git(["config", "--get", f"branch.{branch}.merge"])
+    if remote.returncode != 0 or merge_ref.returncode != 0:
+        return None
+    remote_name = remote.stdout.strip()
+    target_ref = merge_ref.stdout.strip()
+    if not remote_name or target_ref != f"refs/heads/{branch}":
+        return None
+    is_ff = _git(["merge-base", "--is-ancestor", expected_oid, "HEAD"])
+    if is_ff.returncode != 0:
+        return subprocess.CompletedProcess(
+            args=["git", "merge-base", "--is-ancestor", expected_oid, "HEAD"],
+            returncode=1,
+            stdout="",
+            stderr="local branch is not fast-forward from upstream",
+        )
+    return _git([
+        "push",
+        f"--force-with-lease={target_ref}:{expected_oid}",
+        remote_name,
+        f"HEAD:{target_ref}",
+    ])
+
+
+def _try_push() -> bool:
+    """Push HEAD to an existing upstream; on failure rebase and retry once.
+
+    Returns True if the remote now matches local HEAD, False otherwise. Never
+    recreates a remote branch that rollover already deleted.
+    """
+    first = _push_existing_upstream()
+    if first is None:
+        print("cannot push: current branch has no matching remote-tracking ref",
+              file=sys.stderr)
+        return False
+    if first.returncode == 0:
         return True
     if not git_catch_up():
         return False
-    retry = _git(["push"])
+    retry = _push_existing_upstream()
+    if retry is None:
+        print("git push retry aborted: remote-tracking ref disappeared",
+              file=sys.stderr)
+        return False
     if retry.returncode != 0:
         print(f"git push retry failed: {retry.stderr.strip()}", file=sys.stderr)
         return False
@@ -559,10 +614,6 @@ def prepare_daily_branch(today: date, *, recover_missed_rollover: bool = False) 
     rollover job is delayed, this run simply defers; cumulative local logs make
     the next 15-minute run catch up without losing usage.
     """
-    if _branch_is_ahead() and not _try_push():
-        print("current branch is still ahead of origin; deferring branch rollover",
-              file=sys.stderr)
-        return False
     dirty = _git(["status", "--porcelain"])
     if dirty.returncode != 0 or dirty.stdout.strip():
         print("working tree is dirty before daily branch switch; deferring sync",
@@ -574,6 +625,15 @@ def prepare_daily_branch(today: date, *, recover_missed_rollover: bool = False) 
         print(f"git fetch failed; deferring sync: {fetched.stderr.strip()}", file=sys.stderr)
         return False
     _sync_local_main()
+
+    # Check ahead-of-origin only after `fetch --prune`: if rollover already
+    # merged and deleted the branch we are parked on, pruning removes its
+    # tracking ref so `_branch_is_ahead()` sees it is gone instead of pushing
+    # a dead branch back to origin.
+    if _branch_is_ahead() and not _try_push():
+        print("current branch is still ahead of origin; deferring branch rollover",
+              file=sys.stderr)
+        return False
 
     branch = f"{DAILY_BRANCH_PREFIX}{today.isoformat()}"
     remote_ref = f"refs/remotes/origin/{branch}"
