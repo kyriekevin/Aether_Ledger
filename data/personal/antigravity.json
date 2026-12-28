@@ -625,12 +625,26 @@
   "2026-12-26": {
     "costSource": "unpriced",
     "models": {
+      "claude-opus-5-5-medium": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 1002079,
+        "inputTokens": 147068,
+        "outputTokens": 11958,
+        "totalTokens": 1161105
+      },
+      "gemini-4-carbon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 3783930,
+        "inputTokens": 470671,
+        "outputTokens": 15209,
+        "totalTokens": 4269810
+      },
       "gemini-4-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 13810499,
-        "inputTokens": 1214495,
-        "outputTokens": 171329,
-        "totalTokens": 15196323
+        "cacheReadTokens": 39436648,
+        "inputTokens": 4107108,
+        "outputTokens": 551541,
+        "totalTokens": 44095297
       },
       "gemini-flash-worker-agy": {
         "cacheCreationTokens": 0,
@@ -661,7 +675,112 @@
         "totalTokens": 687959
       }
     },
-    "totalCost": 8.28499485,
-    "totalTokens": 36310727
+    "totalCost": 29.453586199999997,
+    "totalTokens": 70903360
+  },
+  "2026-12-27": {
+    "costSource": "unpriced",
+    "models": {
+      "claude-opus-5-5-medium": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 13625436,
+        "inputTokens": 2371546,
+        "outputTokens": 64411,
+        "totalTokens": 16061393
+      },
+      "gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 1719415,
+        "inputTokens": 431120,
+        "outputTokens": 10719,
+        "totalTokens": 2161254
+      },
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 21172146,
+        "inputTokens": 1624775,
+        "outputTokens": 189909,
+        "totalTokens": 22986830
+      },
+      "gemini-flash-worker-agy": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 2694722,
+        "inputTokens": 721942,
+        "outputTokens": 9735,
+        "totalTokens": 3426399
+      },
+      "gemini-pro-orchestrator-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 8553730,
+        "inputTokens": 1259605,
+        "outputTokens": 57926,
+        "totalTokens": 9871261
+      },
+      "orchestrator (neon)": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 233426,
+        "outputTokens": 1841,
+        "totalTokens": 235267
+      }
+    },
+    "totalCost": 11.754810525000002,
+    "totalTokens": 55008781
+  },
+  "2026-12-28": {
+    "costSource": "unpriced",
+    "models": {
+      "claude-opus-5-5-medium": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 429082,
+        "inputTokens": 222458,
+        "outputTokens": 1117,
+        "totalTokens": 652657
+      },
+      "gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 257145,
+        "inputTokens": 89973,
+        "outputTokens": 2729,
+        "totalTokens": 349847
+      },
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 177260247,
+        "inputTokens": 12726988,
+        "outputTokens": 1309158,
+        "totalTokens": 191296393
+      },
+      "gemini-flash-worker-agy": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 2075020,
+        "inputTokens": 893028,
+        "outputTokens": 23445,
+        "totalTokens": 2991493
+      },
+      "gemini-pro-orchestrator": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 962347,
+        "inputTokens": 548278,
+        "outputTokens": 15711,
+        "totalTokens": 1526336
+      },
+      "gemini-pro-orchestrator-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 8006581,
+        "inputTokens": 1624725,
+        "outputTokens": 39722,
+        "totalTokens": 9671028
+      },
+      "orchestrator (neon)": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 351757,
+        "inputTokens": 181650,
+        "outputTokens": 6568,
+        "totalTokens": 539975
+      }
+    },
+    "totalCost": 84.58208392499999,
+    "totalTokens": 207955666
   }
 }

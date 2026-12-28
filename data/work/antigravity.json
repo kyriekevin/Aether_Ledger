@@ -229,5 +229,40 @@
     },
     "totalCost": 0.050508,
     "totalTokens": 16851
+  },
+  "2026-12-28": {
+    "costSource": "unpriced",
+    "models": {
+      "claude-opus-5-5-medium": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 3850093,
+        "inputTokens": 1285477,
+        "outputTokens": 33897,
+        "totalTokens": 5169467
+      },
+      "gemini-4-carbon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 305763,
+        "outputTokens": 2244,
+        "totalTokens": 308007
+      },
+      "gemini-4-helium": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 22764064,
+        "inputTokens": 1378671,
+        "outputTokens": 149770,
+        "totalTokens": 24292505
+      },
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 67363,
+        "outputTokens": 8,
+        "totalTokens": 67371
+      }
+    },
+    "totalCost": 1.4701410000000001,
+    "totalTokens": 29864498
   }
 }
