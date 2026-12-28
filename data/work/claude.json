@@ -2029,5 +2029,26 @@
     },
     "totalCost": 46.134798978000006,
     "totalTokens": 106342008
+  },
+  "2026-12-26": {
+    "costSource": "official",
+    "models": {
+      "deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 12288,
+        "inputTokens": 9728,
+        "outputTokens": 2956,
+        "totalTokens": 24972
+      },
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 48049217,
+        "inputTokens": 3052397,
+        "outputTokens": 395216,
+        "totalTokens": 51496830
+      }
+    },
+    "totalCost": 22.299352878,
+    "totalTokens": 51521802
   }
 }
