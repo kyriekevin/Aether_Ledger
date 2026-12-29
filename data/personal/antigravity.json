@@ -704,10 +704,10 @@
       },
       "gemini-flash-worker-agy": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 2694722,
-        "inputTokens": 721942,
-        "outputTokens": 9735,
-        "totalTokens": 3426399
+        "cacheReadTokens": 2888884,
+        "inputTokens": 723480,
+        "outputTokens": 11221,
+        "totalTokens": 3623585
       },
       "gemini-pro-orchestrator-neon": {
         "cacheCreationTokens": 0,
@@ -718,14 +718,14 @@
       },
       "orchestrator (neon)": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 0,
-        "inputTokens": 233426,
-        "outputTokens": 1841,
-        "totalTokens": 235267
+        "cacheReadTokens": 194162,
+        "inputTokens": 234964,
+        "outputTokens": 3327,
+        "totalTokens": 432453
       }
     },
     "totalCost": 11.754810525000002,
-    "totalTokens": 55008781
+    "totalTokens": 55136776
   },
   "2026-12-28": {
     "costSource": "unpriced",
@@ -739,48 +739,97 @@
       },
       "gemini-4-hydrogen": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 257145,
-        "inputTokens": 89973,
-        "outputTokens": 2729,
-        "totalTokens": 349847
+        "cacheReadTokens": 470845,
+        "inputTokens": 157977,
+        "outputTokens": 4432,
+        "totalTokens": 633254
       },
       "gemini-4-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 177260247,
-        "inputTokens": 12726988,
-        "outputTokens": 1309158,
-        "totalTokens": 191296393
+        "cacheReadTokens": 203059283,
+        "inputTokens": 14978568,
+        "outputTokens": 1496990,
+        "totalTokens": 219534841
       },
       "gemini-flash-worker-agy": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 2075020,
-        "inputTokens": 893028,
-        "outputTokens": 23445,
-        "totalTokens": 2991493
+        "cacheReadTokens": 15012386,
+        "inputTokens": 2696179,
+        "outputTokens": 87933,
+        "totalTokens": 17796498
       },
       "gemini-pro-orchestrator": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 962347,
-        "inputTokens": 548278,
-        "outputTokens": 15711,
-        "totalTokens": 1526336
+        "inputTokens": 982271,
+        "outputTokens": 21376,
+        "totalTokens": 1965994
       },
       "gemini-pro-orchestrator-neon": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 8006581,
-        "inputTokens": 1624725,
-        "outputTokens": 39722,
-        "totalTokens": 9671028
+        "cacheReadTokens": 16820690,
+        "inputTokens": 2451622,
+        "outputTokens": 110563,
+        "totalTokens": 19382875
       },
       "orchestrator (neon)": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 351757,
-        "inputTokens": 181650,
-        "outputTokens": 6568,
-        "totalTokens": 539975
+        "inputTokens": 371137,
+        "outputTokens": 8292,
+        "totalTokens": 731186
       }
     },
-    "totalCost": 84.58208392499999,
-    "totalTokens": 207955666
+    "totalCost": 98.154965325,
+    "totalTokens": 261067391
+  },
+  "2026-12-29": {
+    "costSource": "unpriced",
+    "models": {
+      "gemini-4-hydrogen": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 916070,
+        "inputTokens": 174327,
+        "outputTokens": 9375,
+        "totalTokens": 1099772
+      },
+      "gemini-4-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 133697976,
+        "inputTokens": 10090027,
+        "outputTokens": 1074548,
+        "totalTokens": 144862551
+      },
+      "gemini-flash-worker-agy": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 61341940,
+        "inputTokens": 5058039,
+        "outputTokens": 123613,
+        "totalTokens": 66523592
+      },
+      "gemini-pro-orchestrator": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 446518,
+        "inputTokens": 81960,
+        "outputTokens": 4228,
+        "totalTokens": 532706
+      },
+      "gemini-pro-orchestrator-neon": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 29535247,
+        "inputTokens": 4632643,
+        "outputTokens": 173789,
+        "totalTokens": 34341679
+      },
+      "orchestrator (neon)": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 528028,
+        "inputTokens": 258140,
+        "outputTokens": 6529,
+        "totalTokens": 792697
+      }
+    },
+    "totalCost": 66.84350565,
+    "totalTokens": 248201310
   }
 }
