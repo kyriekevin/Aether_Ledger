@@ -6333,5 +6333,26 @@
     },
     "totalCost": 2.20205625,
     "totalTokens": 6365259
+  },
+  "2026-12-30": {
+    "costSource": "unpriced",
+    "models": {
+      "deepseek-v4.1-flash": {
+        "cacheCreationTokens": 1320064,
+        "cacheReadTokens": 188311296,
+        "inputTokens": 9183178,
+        "outputTokens": 772447,
+        "totalTokens": 199586985
+      },
+      "llmbox/ttadk/glm-5.3": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 74112,
+        "inputTokens": 190768,
+        "outputTokens": 3457,
+        "totalTokens": 268337
+      }
+    },
+    "totalCost": 5.207776776,
+    "totalTokens": 199855322
   }
 }
