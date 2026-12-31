@@ -6338,11 +6338,11 @@
     "costSource": "unpriced",
     "models": {
       "deepseek-v4.1-flash": {
-        "cacheCreationTokens": 1320064,
-        "cacheReadTokens": 188311296,
-        "inputTokens": 9183178,
-        "outputTokens": 772447,
-        "totalTokens": 199586985
+        "cacheCreationTokens": 1523840,
+        "cacheReadTokens": 197305856,
+        "inputTokens": 9200346,
+        "outputTokens": 812912,
+        "totalTokens": 208842954
       },
       "llmbox/ttadk/glm-5.3": {
         "cacheCreationTokens": 0,
@@ -6352,7 +6352,28 @@
         "totalTokens": 268337
       }
     },
-    "totalCost": 5.207776776,
-    "totalTokens": 199855322
+    "totalCost": 5.376585335999999,
+    "totalTokens": 209111291
+  },
+  "2026-12-31": {
+    "costSource": "unpriced",
+    "models": {
+      "deepseek-v4.1-flash": {
+        "cacheCreationTokens": 2202624,
+        "cacheReadTokens": 72380160,
+        "inputTokens": 1655432,
+        "outputTokens": 341086,
+        "totalTokens": 76579302
+      },
+      "gpt-sol": {
+        "cacheCreationTokens": 2996246,
+        "cacheReadTokens": 99307514,
+        "inputTokens": 7025,
+        "outputTokens": 354712,
+        "totalTokens": 102665497
+      }
+    },
+    "totalCost": 2.00100096,
+    "totalTokens": 179244799
   }
 }
