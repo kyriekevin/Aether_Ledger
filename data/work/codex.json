@@ -6360,20 +6360,41 @@
     "models": {
       "deepseek-v4.1-flash": {
         "cacheCreationTokens": 2202624,
-        "cacheReadTokens": 72380160,
-        "inputTokens": 1655432,
-        "outputTokens": 341086,
-        "totalTokens": 76579302
+        "cacheReadTokens": 87973760,
+        "inputTokens": 1790996,
+        "outputTokens": 430297,
+        "totalTokens": 92397677
       },
       "gpt-sol": {
-        "cacheCreationTokens": 2996246,
-        "cacheReadTokens": 99307514,
-        "inputTokens": 7025,
-        "outputTokens": 354712,
-        "totalTokens": 102665497
+        "cacheCreationTokens": 3525584,
+        "cacheReadTokens": 125460970,
+        "inputTokens": 8262,
+        "outputTokens": 416331,
+        "totalTokens": 129411147
       }
     },
-    "totalCost": 2.00100096,
-    "totalTokens": 179244799
+    "totalCost": 2.24228496,
+    "totalTokens": 221808824
+  },
+  "2027-01-01": {
+    "costSource": "unpriced",
+    "models": {
+      "deepseek-v4.1-flash": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 317312,
+        "inputTokens": 440,
+        "outputTokens": 276,
+        "totalTokens": 318028
+      },
+      "gpt-sol": {
+        "cacheCreationTokens": 1957714,
+        "cacheReadTokens": 1186650,
+        "inputTokens": 51,
+        "outputTokens": 1539,
+        "totalTokens": 3145954
+      }
+    },
+    "totalCost": 0.002367072,
+    "totalTokens": 3463982
   }
 }
