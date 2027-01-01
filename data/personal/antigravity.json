@@ -943,5 +943,26 @@
     },
     "totalCost": 0.0,
     "totalTokens": 7405632
+  },
+  "2027-01-02": {
+    "costSource": "unpriced",
+    "models": {
+      "gemini-flash-worker-agy": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 170138,
+        "inputTokens": 174415,
+        "outputTokens": 135,
+        "totalTokens": 344688
+      },
+      "gemini-pro-orchestrator": {
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "inputTokens": 200638,
+        "outputTokens": 344,
+        "totalTokens": 200982
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 546121
   }
 }
