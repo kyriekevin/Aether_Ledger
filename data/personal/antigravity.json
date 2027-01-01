@@ -949,20 +949,20 @@
     "models": {
       "gemini-flash-worker-agy": {
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 170138,
-        "inputTokens": 174415,
-        "outputTokens": 135,
-        "totalTokens": 344688
+        "cacheReadTokens": 342012,
+        "inputTokens": 350566,
+        "outputTokens": 270,
+        "totalTokens": 692848
       },
       "gemini-pro-orchestrator": {
         "cacheCreationTokens": 0,
         "cacheReadTokens": 0,
-        "inputTokens": 200638,
-        "outputTokens": 344,
-        "totalTokens": 200982
+        "inputTokens": 403479,
+        "outputTokens": 663,
+        "totalTokens": 404142
       }
     },
     "totalCost": 0.0,
-    "totalTokens": 546121
+    "totalTokens": 1097605
   }
 }
