@@ -6396,5 +6396,19 @@
     },
     "totalCost": 0.002367072,
     "totalTokens": 3463982
+  },
+  "2027-01-02": {
+    "costSource": "unpriced",
+    "models": {
+      "gpt-sol": {
+        "cacheCreationTokens": 1759355,
+        "cacheReadTokens": 141742,
+        "inputTokens": 30,
+        "outputTokens": 636,
+        "totalTokens": 1901763
+      }
+    },
+    "totalCost": 0.0,
+    "totalTokens": 1901763
   }
 }
